@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "kind": "measured",
+  "settings": {
+    "threads": 2,
+    "gpu_layers": 0,
+    "prompt_tokens": 128,
+    "generation_tokens": 32,
+    "repetitions": 5,
+    "context_tokens": 1024,
+    "max_answer_tokens": 12,
+    "seed": 23,
+    "model_verify": true,
+    "batch_tokens": 512,
+    "ubatch_tokens": 128
+  },
+  "stage": "both",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "cpu_reported": "AMD EPYC 7763 64-Core Processor",
+    "logical_cpus_visible": 9,
+    "python": "3.12.16"
+  },
+  "llama_cpp": "0dc1839057881c3e00f5dcfc8f957153586b2d6d",
+  "model_revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "dataset_sha256": "e482cf2938e5b87b403aa3b2cfeb06fb00085ec1a4fd0152d713af2f01fec3d4",
+  "energy": "not measured",
+  "formats": {
+    "Q4_K_M": {
+      "model_bytes": 491400032,
+      "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "throughput": {
+        "prefill": {
+          "tokens_sec": 54.156,
+          "standard_deviation": 13.166,
+          "samples_tokens_sec": [
+            35.2704,
+            54.182,
+            70.6774,
+            60.8489,
+            49.8012
+          ],
+          "build_commit_reported": "0dc183905",
+          "backends": "CPU",
+          "n_batch_reported": 512,
+          "n_ubatch_reported": 128,
+          "n_ctx_reported": null,
+          "n_gpu_layers_reported": 0,
+          "n_threads_reported": 2,
+          "cpu_info": "AMD EPYC 7763 64-Core Processor",
+          "gpu_info": ""
+        },
+        "decode": {
+          "tokens_sec": 22.444,
+          "standard_deviation": 5.379,
+          "samples_tokens_sec": [
+            18.9095,
+            15.708,
+            25.9182,
+            22.4762,
+            29.2102
+          ],
+          "build_commit_reported": "0dc183905",
+          "backends": "CPU",
+          "n_batch_reported": 512,
+          "n_ubatch_reported": 128,
+          "n_ctx_reported": null,
+          "n_gpu_layers_reported": 0,
+          "n_threads_reported": 2,
+          "cpu_info": "AMD EPYC 7763 64-Core Processor",
+          "gpu_info": ""
+        }
+      },
+      "quality": {
+        "scores": {
+          "all": {
+            "n": 24,
+            "correct": 8,
+            "invalid": 3
+          },
+          "context": {
+            "n": 8,
+            "correct": 2,
+            "invalid": 1
+          },
+          "language": {
+            "n": 8,
+            "correct": 3,
+            "invalid": 1
+          },
+          "reasoning": {
+            "n": 8,
+            "correct": 3,
+            "invalid": 1
+          }
+        },
+        "items": [
+          {
+            "id": "context-01",
+            "category": "context",
+            "answer": "B",
+            "prediction": "B",
+            "correct": true
+          },
+          {
+            "id": "context-02",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false
+          },
+          {
+            "id": "context-03",
+            "category": "context",
+            "answer": "C",
+            "prediction": null,
+            "correct": false
+          },
+          {
+            "id": "context-04",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false
+          },
+          {
+            "id": "context-05",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false
+          },
+          {
+            "id": "context-06",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true
+          },
+          {
+            "id": "context-07",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false
+          },
+          {
+            "id": "context-08",
+            "category": "context",
+            "answer": "A",
+            "prediction": "B",
+            "correct": false
+          },
+          {
+            "id": "language-01",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true
+          },
+          {
+            "id": "language-02",
+            "category": "language",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false
+          },
+          {
+            "id": "language-03",
+            "category": "language",
+            "answer": "A",
+            "prediction": "B",
+            "correct": false
+          },
+          {
+            "id": "language-04",
+            "category": "language",
+            "answer": "C",
+            "prediction": null,
+            "correct": false
+          },
+          {
+            "id": "language-05",
+            "category": "language",
+            "answer": "B",
+            "prediction": "B",
+            "correct": true
+          },
+          {
+            "id": "language-06",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false
+          },
+          {
+            "id": "language-07",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true
+          },
+          {
+            "id": "language-08",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false
+          },
+          {
+            "id": "reasoning-01",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false
+          },
+          {
+            "id": "reasoning-02",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true
+          },
+          {
+            "id": "reasoning-03",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false
+          },
+          {
+            "id": "reasoning-04",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false
+          },
+          {
+            "id": "reasoning-05",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true
+          },
+          {
+            "id": "reasoning-06",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false
+          },
+          {
+            "id": "reasoning-07",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": null,
+            "correct": false
+          },
+          {
+            "id": "reasoning-08",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true
+          }
+        ],
+        "server_peak_rss_kib": 603604
+      }
+    }
+  }
+}

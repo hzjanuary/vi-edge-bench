@@ -1,0 +1,59 @@
+# Methodology and provenance
+
+## Reproducibility anchors
+
+| Component | Source | License and pin |
+| --- | --- | --- |
+| Qwen2.5-0.5B-Instruct GGUF | [Official Qwen revision](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/9217f5db79a29953eb74d5343926648285ec7e67) | [Apache-2.0](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/blob/9217f5db79a29953eb74d5343926648285ec7e67/LICENSE); SHA-256 and size for each variant in [models lock](../config/models.json). |
+| llama.cpp | [Official release b13649](https://github.com/ggml-org/llama.cpp/releases/tag/b13649) | [MIT at 0dc1839](https://github.com/ggml-org/llama.cpp/blob/0dc1839057881c3e00f5dcfc8f957153586b2d6d/LICENSE); archive hashes and exact source commit in [runtime lock](../config/llama.cpp.json). |
+| Synthetic Vietnamese screen | [Included JSONL](../data/vi-synthetic-v1.jsonl) | MIT under this repository's license; independently written fixture, no copied questions or user records. |
+
+The official variant files are from the same publisher revision. Their precision
+labels describe weight representation, not accumulator precision or KV-cache
+precision. The repository does not redistribute upstream weights or binaries.
+The upstream model card tags the checkpoint as English; Vietnamese behavior is
+an experimental outcome, not a publisher guarantee.
+
+## Throughput
+
+The default runs native llama-bench once per format with two inference threads,
+no GPU offload, batch 512, microbatch 128, five repetitions per phase, pp128 and tg32. These are controlled
+synthetic token microbenchmarks, not Vietnamese-token-only throughput. The
+runner checks the exact build short hash and measured batch parameters in
+llama-bench output; JSON retains individual token/s and reports sample mean and
+standard deviation. Compare the hardware, runtime build, flags and backend
+before comparing two runs. See the
+[upstream llama-bench documentation](https://github.com/ggml-org/llama.cpp/blob/0dc1839057881c3e00f5dcfc8f957153586b2d6d/tools/llama-bench/README.md)
+for the distinction between prefill, generation, and end-to-end latency.
+Publisher builds can differ from local recompiles even with the same commit.
+The run file captures backend, CPU/GPU strings and reported batch/ubatch per
+phase when available.
+
+## Synthetic quality screen
+
+Twenty-four short Vietnamese multiple-choice items: eight context questions,
+eight language questions, and eight arithmetic/ordering questions. Each of the
+three answer labels is correct eight times overall. Each item is presented
+unchanged to each variant with the same Qwen ChatML wrapper, temperature zero,
+seed 23, a 1,024-token single-slot context, disabled prompt caching, and at most
+12 generated answer tokens. The runner accepts only one exact answer letter
+(case-insensitive, surrounding space and a trailing period or right
+parenthesis permitted). Unparseable output is counted as invalid and wrong;
+it is never repaired by a model or fuzzy judge. Raw generations are not saved.
+The question file and each per-item result make the scores auditable.
+
+The prompts are an intentionally small, synthetic developer fixture, not a
+blinded test, independent inter-rater evaluation, culturally representative
+corpus, or a broad Vietnamese benchmark such as VMLU. No significance claim or
+accuracy extrapolation is made. A one-item change moves aggregate accuracy by
+4.17 percentage points. Advanced long-context, real-device power, multilingual
+robustness, and user task preference are future work.
+
+## Memory and energy
+
+The runner records the file size in bytes from a verified model manifest and,
+on Linux, reads the local server's VmHWM from /proc after the quality screen.
+This is peak resident process memory including resident file-backed weights,
+not allocated machine RAM, cold start memory, VRAM, or energy. A non-Linux or
+unavailable RSS reading becomes null rather than zero. No wattage or joules
+were measured. Side-by-side tables only compare data present in the run file.

@@ -1,0 +1,13 @@
+{
+  "threads": 2,
+  "gpu_layers": 0,
+  "prompt_tokens": 128,
+  "generation_tokens": 32,
+  "repetitions": 5,
+  "context_tokens": 1024,
+  "max_answer_tokens": 12,
+  "seed": 23,
+  "model_verify": true,
+  "batch_tokens": 512,
+  "ubatch_tokens": 128
+}

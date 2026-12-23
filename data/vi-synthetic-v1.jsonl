@@ -1,0 +1,24 @@
+{"id":"context-01","category":"context","prompt":"Sáng thứ Hai, Phi gửi chiếc hộp màu xanh cho Lan. Lan đặt hộp ở kệ trên. Ai đã đặt hộp lên kệ?","options":["Phi","Lan","Không rõ"],"answer":"B"}
+{"id":"context-02","category":"context","prompt":"Trong danh sách trực, Hào phụ trách thứ Tư, Mi phụ trách thứ Sáu. Ai phụ trách thứ Tư?","options":["Hào","Mi","Cả hai"],"answer":"A"}
+{"id":"context-03","category":"context","prompt":"Cửa hàng giả định đóng vào thứ Ba. Bình định ghé thứ Ba rồi đổi sang thứ Năm. Cuối cùng Bình định ghé ngày nào?","options":["Thứ Ba","Thứ Tư","Thứ Năm"],"answer":"C"}
+{"id":"context-04","category":"context","prompt":"Nhóm chọn trà nóng, sau đó hủy lựa chọn này và chốt nước cam. Món nào được chốt?","options":["Trà nóng","Nước cam","Nước lọc"],"answer":"B"}
+{"id":"context-05","category":"context","prompt":"Nhật ký ghi: đèn hành lang tắt lúc 8 giờ, đèn kho vẫn sáng. Đèn nào vẫn sáng?","options":["Đèn kho","Đèn hành lang","Cả hai đèn"],"answer":"A"}
+{"id":"context-06","category":"context","prompt":"Duy đem sách đến phòng số 4. Phòng đó khóa nên Duy chuyển sách sang phòng số 7. Sách được chuyển đến đâu?","options":["Phòng 4","Phòng 1","Phòng 7"],"answer":"C"}
+{"id":"context-07","category":"context","prompt":"Một thư viện hư cấu mở lúc 9 giờ. Bảng thông báo nói phòng đọc vẫn đóng cho tới 10 giờ. Phòng đọc mở lúc mấy giờ?","options":["8 giờ","10 giờ","9 giờ"],"answer":"B"}
+{"id":"context-08","category":"context","prompt":"Hân để bì thư trên ghế; Lâm chuyển nó từ ghế sang bàn. Cuối đoạn, bì thư nằm ở đâu?","options":["Trên bàn","Trên ghế","Dưới ghế"],"answer":"A"}
+{"id":"language-01","category":"language","prompt":"Cụm từ nào gần nghĩa nhất với 'tạm thời'?","options":["Mãi mãi","Ngay lập tức","Trong một thời gian ngắn"],"answer":"C"}
+{"id":"language-02","category":"language","prompt":"Chọn từ nối hợp lý: 'Đường xa, ___ Mai vẫn đến đúng giờ.'","options":["vì","nhưng","để"],"answer":"B"}
+{"id":"language-03","category":"language","prompt":"Trong câu 'Ngày mai Huy sẽ tưới cây', hành động nào được nhắc đến?","options":["Tưới cây","Trồng cây","Mua cây"],"answer":"A"}
+{"id":"language-04","category":"language","prompt":"Câu nào dùng để nhờ ai đó đóng cửa một cách lịch sự?","options":["Cửa mở rồi.","Tôi không thấy cửa.","Bạn đóng cửa giúp mình nhé?"],"answer":"C"}
+{"id":"language-05","category":"language","prompt":"Từ nào trái nghĩa với 'đầy' khi nói về một chai nước?","options":["Trong","Rỗng","Mát"],"answer":"B"}
+{"id":"language-06","category":"language","prompt":"Điền từ phù hợp: 'Trời đang mưa, bạn nhớ mang ___. '","options":["Ô","Thước kẻ","Bát"],"answer":"A"}
+{"id":"language-07","category":"language","prompt":"Trong câu 'Tú đọc truyện vì thích nhân vật chính', từ nào nêu lý do?","options":["đọc","chính","vì"],"answer":"C"}
+{"id":"language-08","category":"language","prompt":"Câu nào cho thấy việc đã hoàn thành?","options":["Tôi vừa nộp bài.","Tôi sắp nộp bài.","Tôi định nộp bài ngày mai."],"answer":"A"}
+{"id":"reasoning-01","category":"reasoning","prompt":"Một bàn có 4 cốc. Thêm 3 cốc rồi cất 2 cốc. Còn bao nhiêu cốc trên bàn?","options":["9","5","6"],"answer":"B"}
+{"id":"reasoning-02","category":"reasoning","prompt":"Hai gói có số bút bằng nhau. Nếu mỗi gói có 6 bút thì có tất cả bao nhiêu bút?","options":["8","6","12"],"answer":"C"}
+{"id":"reasoning-03","category":"reasoning","prompt":"Xe đến lúc 14 giờ 20 phút, muộn hơn kế hoạch 15 phút. Theo kế hoạch xe đến lúc nào?","options":["14 giờ 05 phút","14 giờ 35 phút","14 giờ 15 phút"],"answer":"A"}
+{"id":"reasoning-04","category":"reasoning","prompt":"Tú có nhiều thẻ hơn Vân, Vân có nhiều thẻ hơn Nam. Ai có ít thẻ nhất?","options":["Tú","Nam","Vân"],"answer":"B"}
+{"id":"reasoning-05","category":"reasoning","prompt":"Bốn bạn chia đều 20 tờ giấy, không có tờ nào dư. Mỗi bạn nhận mấy tờ?","options":["4","6","5"],"answer":"C"}
+{"id":"reasoning-06","category":"reasoning","prompt":"Biển A xuất hiện sau biển B. Biển C xuất hiện trước biển B. Biển nào xuất hiện đầu tiên?","options":["Biển C","Biển A","Biển B"],"answer":"A"}
+{"id":"reasoning-07","category":"reasoning","prompt":"Có 7 ghế. Ba ghế đã có người ngồi. Còn bao nhiêu ghế trống?","options":["3","4","10"],"answer":"B"}
+{"id":"reasoning-08","category":"reasoning","prompt":"Một quyển vở giá 5 nghìn đồng. Mua hai quyển và đưa 20 nghìn đồng thì nhận lại bao nhiêu?","options":["5 nghìn đồng","15 nghìn đồng","10 nghìn đồng"],"answer":"C"}

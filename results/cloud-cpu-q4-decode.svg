@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 144" role="img" aria-labelledby="title">
+<title id="title">Measured decode throughput in tokens per second</title>
+<rect width="690" height="144" rx="12" fill="#eff6ff"/>
+<g fill="#172554" font-family="system-ui,sans-serif" font-size="16">
+<text x="26" y="33" font-size="22" font-weight="700">Decode throughput · tokens/s</text>
+<text x="26" y="75">Q4_K_M</text>
+<rect x="125" y="55" width="420.0" height="28" rx="4" fill="#2563eb"/>
+<text x="555.0" y="75">22.44</text>
+</g>
+</svg>

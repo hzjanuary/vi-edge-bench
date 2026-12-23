@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/ggml-org/llama.cpp",
+  "release": "b13649",
+  "commit": "0dc1839057881c3e00f5dcfc8f957153586b2d6d",
+  "license": "MIT",
+  "linux_x86_64_cpu": {
+    "file": "llama-b13649-bin-ubuntu-x64.tar.gz",
+    "sha256": "38bfe6d8a6bd08f954b5b823269228d437b2a45d6aacc37ebde9e029a805bbd1"
+  },
+  "apple_arm64": {
+    "file": "llama-b13649-bin-macos-arm64.tar.gz",
+    "sha256": "fe30049dd00c8a732a3e0896d658db499bc75bfb32a274fac4675ed90f1ac466"
+  },
+  "linux_x86_64_cuda_12_8": {
+    "file": "llama-b13649-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "sha256": "5bba26154333cf120bcd2072881c62a5c0945a2d3f88308124df5adff1a09595",
+    "size": 255016130
+  },
+  "linux_x86_64_cuda_12_8_runtime": {
+    "file": "cudart-llama-b13649-bin-ubuntu-cuda-12.8-x64.tar.gz",
+    "sha256": "46fbc70d27921b76d29a6c12e0fb21b30b323ea37c0f1df104d8dae72cf06578",
+    "size": 594373575
+  }
+}

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.coverage
+.venv/
+.cache/
+*.gguf
+*.gguf.part
+*.safetensors
+*.bin
+*.tar.gz
+*.log
