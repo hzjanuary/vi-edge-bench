@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 272" role="img" aria-labelledby="title">
+<title id="title">Measured decode throughput in tokens per second</title>
+<rect width="690" height="272" rx="12" fill="#eff6ff"/>
+<g fill="#172554" font-family="system-ui,sans-serif" font-size="16">
+<text x="26" y="33" font-size="22" font-weight="700">Decode throughput · tokens/s</text>
+<text x="26" y="75">FP16</text>
+<rect x="125" y="55" width="317.91" height="28" rx="4" fill="#2563eb"/>
+<text x="452.91" y="75">53.44</text>
+<text x="26" y="137">Q8_0</text>
+<rect x="125" y="117" width="420.0" height="28" rx="4" fill="#2563eb"/>
+<text x="555.0" y="137">70.60</text>
+<text x="26" y="199">Q4_K_M</text>
+<rect x="125" y="179" width="418.26" height="28" rx="4" fill="#2563eb"/>
+<text x="553.26" y="199">70.31</text>
+</g>
+</svg>

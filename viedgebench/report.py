@@ -57,6 +57,36 @@ def markdown(result):
         "per-item predictions, throughput repetitions and hardware metadata.",
         "",
     ]
+    protocol = result.get("quality_protocol", {})
+    if protocol.get("name") == "counterbalanced-v2":
+        lines += [
+            "## Counterbalanced option-position diagnostic",
+            "",
+            f"{protocol['base_questions']} unique questions, {protocol['presentations']} presentations; "
+            f"same ordered prompt hash for all formats: `{protocol['schedule_sha256']}`.",
+            "",
+            "| Format | Gold A correct | Gold B correct | Gold C correct | All three correct (questions) | Valid and semantically consistent (questions) |",
+            "| --- | ---: | ---: | ---: | ---: | ---: |",
+        ]
+        for label in LABELS:
+            quality = result["formats"].get(label, {}).get("quality")
+            if quality is None:
+                continue
+            positions = quality["displayed_gold_position"]
+            fractions = [f"{positions[c]['correct']}/{positions[c]['n']}" for c in "ABC"]
+            q = quality["question_level"]
+            lines.append(f"| {label} | {' | '.join(fractions)} | {q['all_three_correct']}/{q['n']} | {q['canonical_consistent_valid']}/{q['n']} |")
+        lines += [
+            "",
+            "Each question contributes three cyclic answer placements, not three independent questions. "
+            "An always-one-letter predictor scores exactly one placement per question (33.3%) "
+            "but has zero all-three-correct and zero canonical-consistent-valid questions. "
+            "Consistency alone does not establish correctness. No population inference.",
+            "",
+        ]
+    requested = result.get("requested_formats")
+    if requested and set(requested) != set(result["formats"]):
+        lines += ["**Partial run:** only completed formats are shown; no controlled complete-set claim.", ""]
     return "\n".join(lines)
 
 

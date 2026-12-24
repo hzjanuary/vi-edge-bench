@@ -90,3 +90,25 @@ checksum verification, and checks the detected device before running. Minimum
 download is about 0.75 GB (binary and Q4); the optional upstream CUDA runtime
 bundle raises that to about 1.34 GB. Confirm driver compatibility before
 spending runtime allowance. Throughput only; no GPU quality or energy claims.
+
+## Counterbalanced, same-host CPU comparison
+
+Use the official pins above and run all three precision formats in one
+sequential command after downloading and verifying every artifact. Record
+competing workload, power/affinity and GPU/CPU conditions rather than assuming
+they are equivalent to historical pilots.
+
+```sh
+python -m viedgebench fetch --models .cache/models
+python -m viedgebench run --models .cache/models --bin-dir /path/to/bin \
+  --threads 2 --gpu-layers 0 --quality-protocol counterbalanced-v2 \
+  --output .cache/counterbalanced-cpu.json
+python -m viedgebench report .cache/counterbalanced-cpu.json \
+  --markdown .cache/counterbalanced-cpu.md
+```
+
+The same seeded 72-presentation schedule is shared across formats. The default
+`fixed-v1` stays available to reproduce earlier results. When a format times
+out or fails verification, the output includes only fully completed formats;
+do not interpret it as a complete comparison. A CPU run cannot establish GPU
+VRAM, device power, or end-to-end performance.

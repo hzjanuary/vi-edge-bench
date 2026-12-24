@@ -13,6 +13,7 @@ import subprocess
 import tempfile
 import time
 from pathlib import Path
+from datetime import datetime, timezone
 from urllib.error import URLError
 from urllib.request import (
     HTTPRedirectHandler, ProxyHandler, Request, build_opener,
@@ -21,6 +22,7 @@ from urllib.request import (
 ROOT = Path(__file__).resolve().parents[1]
 DATASET = ROOT / "data" / "vi-synthetic-v1.jsonl"
 LABELS = ("FP16", "Q8_0", "Q4_K_M")
+QUALITY_PROTOCOLS = ("fixed-v1", "counterbalanced-v2")
 CHOICES = "ABC"
 PROMPT_PREFIX = "Chọn đúng một đáp án: A, B hoặc C. Chỉ trả lời bằng một chữ cái."
 BENCH_KEYS = {"threads", "gpu_layers", "prompt_tokens", "generation_tokens", "repetitions",
@@ -107,6 +109,90 @@ def summarize(items, answers):
         counts[name] = {"n": len(group), "correct": sum(r["correct"] for r in group),
                         "invalid": sum(r["prediction"] is None for r in group)}
     return {"scores": counts, "items": rows}
+
+
+def counterbalanced_trials(items, seed):
+    """Three deterministic cyclic option orders per item, balanced independently.
+
+    SHA-256 ranking makes ordering stable across Python versions. The initial
+    permutation may differ by item; rotations give each canonical option all
+    three displayed positions exactly once. Trials are globally interleaved.
+    """
+    def rank(token):
+        return hashlib.sha256(f"v2:{seed}:{token}".encode()).digest()
+
+    rows = []
+    for item in items:
+        base = sorted(CHOICES, key=lambda x: (rank(f"{item['id']}:{x}"), x))
+        for shift in range(3):
+            order = "".join(base[shift:] + base[:shift])
+            trial = f"{item['id']}:{shift}"
+            rows.append({
+                **item, "trial_id": trial, "canonical_order": order,
+                "canonical_answer": item["answer"],
+                "options": [item["options"][CHOICES.index(c)] for c in order],
+                "answer": CHOICES[order.index(item["answer"])],
+            })
+    return sorted(rows, key=lambda x: (rank(x["trial_id"]), x["trial_id"]))
+
+
+def summarize_counterbalanced(trials, predictions):
+    """Strict displayed-letter scoring and canonical semantic consistency."""
+    if any(p is not None and p not in tuple(CHOICES) for p in predictions):
+        raise BenchError("Counterbalanced predictions must be parsed choices or null")
+    result = summarize(trials, predictions)
+    by_question = {}
+    for item, row in zip(trials, result["items"], strict=True):
+        order = item["canonical_order"]
+        if len(order) != 3 or set(order) != set(CHOICES) or order[CHOICES.index(item["answer"])] != item["canonical_answer"]:
+            raise BenchError("Invalid canonical order or answer mapping")
+        pred = row["prediction"]
+        row.update({
+            "trial_id": item["trial_id"], "canonical_order": order,
+            "canonical_answer": item["canonical_answer"],
+            "canonical_prediction": order[CHOICES.index(pred)] if pred is not None and pred in CHOICES else None,
+        })
+        by_question.setdefault(item["id"], []).append(row)
+
+    groups = list(by_question.values())
+    if any(len(group) != 3 or {r["answer"] for r in group} != set(CHOICES)
+           or len({r["canonical_answer"] for r in group}) != 1
+           or any({r["canonical_order"][i] for r in group} != set(CHOICES) for i in range(3))
+           for group in groups):
+        raise BenchError("Incomplete counterbalanced question group")
+
+    def stats(rows):
+        return {"n": len(rows), "correct": sum(r["correct"] for r in rows),
+                "invalid": sum(r["prediction"] is None for r in rows)}
+
+    return {
+        **result,
+        "displayed_gold_position": {c: stats([r for r in result["items"] if r["answer"] == c])
+                                    for c in CHOICES},
+        "displayed_prediction_counts": {**{c: sum(r["prediction"] == c for r in result["items"])
+                                           for c in CHOICES},
+                                       "invalid": sum(r["prediction"] is None for r in result["items"])},
+        "question_level": {
+            "n": len(groups),
+            "all_three_correct": sum(all(r["correct"] for r in group) for group in groups),
+            "all_three_valid": sum(all(r["prediction"] is not None for r in group) for group in groups),
+            "canonical_consistent_valid": sum(
+                all(r["canonical_prediction"] is not None for r in group)
+                and len({r["canonical_prediction"] for r in group}) == 1 for group in groups),
+        },
+    }
+
+
+def trial_manifest(items, seed, protocol):
+    if protocol not in QUALITY_PROTOCOLS:
+        raise BenchError("Unknown quality protocol")
+    rows = counterbalanced_trials(items, seed) if protocol == "counterbalanced-v2" else items
+    ordered = [{"trial_id": r.get("trial_id", r["id"]),
+                "prompt_sha256": hashlib.sha256(render_prompt(r).encode()).hexdigest()}
+               for r in rows]
+    checksum = hashlib.sha256(json.dumps(ordered, separators=(",", ":"), sort_keys=True).encode()).hexdigest()
+    return rows, {"name": protocol, "base_questions": len(items), "presentations": len(rows),
+                  "schedule_sha256": checksum, "schedule": ordered}
 
 
 def model_path(directory, meta):
@@ -281,7 +367,7 @@ def peak_rss_kib(pid):
     return None
 
 
-def quality(path, binary, settings, items, pin):
+def quality(path, binary, settings, items, pin, protocol="fixed-v1"):
     version = subprocess.run([str(binary), "--version"], capture_output=True, text=True,
                              check=True, timeout=15, env=clean_env())
     if pin["commit"][:7] not in version.stdout + version.stderr:
@@ -317,7 +403,9 @@ def quality(path, binary, settings, items, pin):
                 if not isinstance(output, str):
                     raise BenchError("Missing completion text")
                 predictions.append(choice(output))
-            return {**summarize(items, predictions), "server_peak_rss_kib": peak_rss_kib(proc.pid)}
+            scored = (summarize_counterbalanced(items, predictions)
+                      if protocol == "counterbalanced-v2" else summarize(items, predictions))
+            return {**scored, "server_peak_rss_kib": peak_rss_kib(proc.pid)}
         finally:
             proc.terminate()
             try:
@@ -336,22 +424,28 @@ def host_info():
                 break
     except OSError:
         pass
-    cpus = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count()
+    affinity = sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None
+    cpus = len(affinity) if affinity is not None else os.cpu_count()
     return {"system": platform.system(), "machine": platform.machine(), "cpu_reported": name,
-            "logical_cpus_visible": cpus, "python": platform.python_version()}
+            "logical_cpus_visible": cpus, "cpu_affinity": affinity, "python": platform.python_version()}
 
 
-def run(settings, model_dir, bin_dir, output, labels=LABELS, stage="both"):
+def run(settings, model_dir, bin_dir, output, labels=LABELS, stage="both", protocol="fixed-v1"):
     model_lock = read_json(ROOT / "config" / "models.json")
     pin = read_json(ROOT / "config" / "llama.cpp.json")
     names = {"throughput": ("llama-bench",), "quality": ("llama-server",),
              "both": ("llama-bench", "llama-server")}
     binaries = {name: executable(bin_dir, name) for name in names[stage]}
-    items = dataset()
+    if protocol not in QUALITY_PROTOCOLS or len(set(labels)) != len(labels):
+        raise BenchError("Invalid quality protocol or duplicate format")
+    items, manifest = trial_manifest(dataset(), settings["seed"], protocol)
     result = {
-        "schema_version": 1, "kind": "measured", "settings": settings, "stage": stage,
+        "schema_version": 2 if protocol == "counterbalanced-v2" else 1,
+        "kind": "measured", "settings": settings, "stage": stage,
+        "started_at_utc": datetime.now(timezone.utc).isoformat(),
         "host": host_info(), "llama_cpp": pin["commit"], "model_revision": model_lock["revision"],
         "dataset_sha256": digest(DATASET), "energy": "not measured", "formats": {},
+        "quality_protocol": manifest, "requested_formats": list(labels),
     }
     for label in labels:
         print(f"{label}: verifying and measuring ({stage})", flush=True)
@@ -361,7 +455,8 @@ def run(settings, model_dir, bin_dir, output, labels=LABELS, stage="both"):
         if "llama-bench" in binaries:
             measurements["throughput"] = bench(path, binaries["llama-bench"], settings, pin)
         if "llama-server" in binaries:
-            measurements["quality"] = quality(path, binaries["llama-server"], settings, items, pin)
+            measurements["quality"] = quality(path, binaries["llama-server"], settings, items, pin, protocol)
+        measurements["completed_at_utc"] = datetime.now(timezone.utc).isoformat()
         result["formats"][label] = measurements
         write_json(output, result)
     return result

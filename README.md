@@ -21,7 +21,7 @@ python -m viedgebench smoke
 # After preparing the pinned llama.cpp binaries; see the setup guide below:
 python -m viedgebench fetch --models .cache/models
 python -m viedgebench run --models .cache/models --bin-dir .cache/llama-bin \
-  --output .cache/run.json
+  --quality-protocol counterbalanced-v2 --output .cache/run.json
 python -m viedgebench report .cache/run.json --markdown .cache/report.md \
   --svg .cache/decode.svg
 ```
@@ -29,6 +29,54 @@ python -m viedgebench report .cache/run.json --markdown .cache/report.md \
 [Reproducible setup for Linux, Colab, Desktop and Mac](docs/setup.md) ·
 [Methods, license provenance, and limits](docs/methodology.md) ·
 [Colab CPU notebook](notebooks/vi_edge_bench.ipynb) · [Optional single-model GPU pilot](notebooks/vi_edge_bench_gpu_pilot.ipynb)
+
+## Counterbalanced comparison protocol
+
+The optional `counterbalanced-v2` protocol evaluates each of the same 24
+synthetic questions in three deterministic cyclic option placements (72
+presentations). Predictions are mapped back to canonical answers, and each
+format uses the identical ordered prompt manifest. This reports strict
+placement accuracy, invalid outputs, position-specific counts, all-three-
+correct questions and semantic consistency. See the
+[protocol details](docs/methodology.md#counterbalanced-screening-protocol-v2)
+for interpretation; 72 presentations do not mean 72 independent questions.
+The earlier `fixed-v1` protocol remains the default for backward compatibility.
+Historical results below retain their original protocol.
+
+## Measured same-host CPU comparison (2026-12-25, ICT)
+
+All three official GGUF files and the official llama.cpp b13649 CPU bundle
+passed the pinned SHA-256 checks before a single sequential run:
+Q4_K_M → Q8_0 → FP16. AMD EPYC 9V45 cloud Linux guest, two threads restricted
+to logical CPUs 7 and 8, five native repetitions per phase (pp128/tg32),
+batch 512, microbatch 128, no GPU layers, same greedy seed and
+counterbalanced-v2 ordered prompts. The raw file retains the settings,
+sample speeds, timestamps, per-trial canonical predictions, and schedule
+hash; no prior pilot is pooled into this comparison.
+
+| Format | Prefill tok/s | Decode tok/s | Peak server RSS MiB | Strict choices | Invalid | All placements correct |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| FP16 | 215.00 | 53.44 | 1319.59 | 25/72 | 1 | 0/24 |
+| Q8_0 | 375.07 | 70.60 | 757.11 | 25/72 | 1 | 1/24 |
+| Q4_K_M | 334.63 | 70.31 | 611.12 | 25/72 | 9 | 0/24 |
+
+Q4 had the lowest observed process peak RSS; Q8 was about 24% higher,
+while Q8 and Q4 decode means were close in this single run. All three variants scored 25/72 strict
+placements (34.7%, near the fixed-letter 24/72 baseline). The displayed C
+prediction dominated across formats (FP16 63/72, Q8 64/72, Q4 52/72).
+Q4 also produced more invalid outputs (12.5%, versus 1.4% for FP16 and Q8).
+Equal strict scores do not establish equivalence between precision variants.
+These findings diagnose position
+bias and poor cross-placement consistency even in FP16, rather than
+establishing a Vietnamese quality advantage for any quantization.
+Five native timing samples are not repeated independent host sessions;
+shared VM scheduling, fixed execution order, and cache effects were not
+fully controlled. No GPU, VRAM, energy, generalization or broad speedup
+claims follow from this run.
+
+[Measured report](results/cloud-cpu-counterbalanced-v2.md) ·
+[Raw measurements](results/cloud-cpu-counterbalanced-v2.json) ·
+[Decode chart](results/cloud-cpu-counterbalanced-v2-decode.svg)
 
 ## First measured baseline
 

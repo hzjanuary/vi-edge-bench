@@ -1,0 +1,3022 @@
+{
+  "schema_version": 2,
+  "kind": "measured",
+  "settings": {
+    "threads": 2,
+    "gpu_layers": 0,
+    "prompt_tokens": 128,
+    "generation_tokens": 32,
+    "repetitions": 5,
+    "context_tokens": 1024,
+    "max_answer_tokens": 12,
+    "seed": 23,
+    "model_verify": true,
+    "batch_tokens": 512,
+    "ubatch_tokens": 128
+  },
+  "stage": "both",
+  "started_at_utc": "2026-12-24T17:28:10.008267+00:00",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "cpu_reported": "AMD EPYC 9V45 96-Core Processor",
+    "logical_cpus_visible": 2,
+    "cpu_affinity": [
+      7,
+      8
+    ],
+    "python": "3.12.16"
+  },
+  "llama_cpp": "0dc1839057881c3e00f5dcfc8f957153586b2d6d",
+  "model_revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "dataset_sha256": "e482cf2938e5b87b403aa3b2cfeb06fb00085ec1a4fd0152d713af2f01fec3d4",
+  "energy": "not measured",
+  "formats": {
+    "Q4_K_M": {
+      "model_bytes": 491400032,
+      "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "throughput": {
+        "prefill": {
+          "tokens_sec": 334.628,
+          "standard_deviation": 9.623,
+          "samples_tokens_sec": [
+            337.596,
+            318.661,
+            340.595,
+            333.332,
+            342.957
+          ],
+          "build_commit_reported": "0dc183905",
+          "backends": "CPU",
+          "n_batch_reported": 512,
+          "n_ubatch_reported": 128,
+          "n_ctx_reported": null,
+          "n_gpu_layers_reported": 0,
+          "n_threads_reported": 2,
+          "cpu_info": "AMD EPYC 9V45 96-Core Processor",
+          "gpu_info": ""
+        },
+        "decode": {
+          "tokens_sec": 70.306,
+          "standard_deviation": 4.211,
+          "samples_tokens_sec": [
+            63.2036,
+            71.6477,
+            73.7915,
+            70.0403,
+            72.8477
+          ],
+          "build_commit_reported": "0dc183905",
+          "backends": "CPU",
+          "n_batch_reported": 512,
+          "n_ubatch_reported": 128,
+          "n_ctx_reported": null,
+          "n_gpu_layers_reported": 0,
+          "n_threads_reported": 2,
+          "cpu_info": "AMD EPYC 9V45 96-Core Processor",
+          "gpu_info": ""
+        }
+      },
+      "quality": {
+        "scores": {
+          "all": {
+            "n": 72,
+            "correct": 25,
+            "invalid": 9
+          },
+          "context": {
+            "n": 24,
+            "correct": 7,
+            "invalid": 5
+          },
+          "language": {
+            "n": 24,
+            "correct": 11,
+            "invalid": 1
+          },
+          "reasoning": {
+            "n": 24,
+            "correct": 7,
+            "invalid": 3
+          }
+        },
+        "items": [
+          {
+            "id": "reasoning-06",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-06:1",
+            "canonical_order": "BAC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-02",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-02:2",
+            "canonical_order": "BAC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-01",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-01:2",
+            "canonical_order": "ABC",
+            "canonical_answer": "B",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-03",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-03:1",
+            "canonical_order": "BAC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-05",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-05:2",
+            "canonical_order": "ABC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-08",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-08:0",
+            "canonical_order": "ACB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "reasoning-05",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-05:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-04",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-04:2",
+            "canonical_order": "ACB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-06",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-06:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-02",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-02:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-08",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-08:2",
+            "canonical_order": "CBA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-07",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": null,
+            "correct": false,
+            "trial_id": "reasoning-07:1",
+            "canonical_order": "ACB",
+            "canonical_answer": "B",
+            "canonical_prediction": null
+          },
+          {
+            "id": "language-02",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-02:0",
+            "canonical_order": "BCA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-04",
+            "category": "language",
+            "answer": "C",
+            "prediction": null,
+            "correct": false,
+            "trial_id": "language-04:2",
+            "canonical_order": "ABC",
+            "canonical_answer": "C",
+            "canonical_prediction": null
+          },
+          {
+            "id": "reasoning-02",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-02:1",
+            "canonical_order": "CBA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "context-04",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-04:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "B",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-07",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": null,
+            "correct": false,
+            "trial_id": "reasoning-07:2",
+            "canonical_order": "CBA",
+            "canonical_answer": "B",
+            "canonical_prediction": null
+          },
+          {
+            "id": "reasoning-01",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-01:0",
+            "canonical_order": "BCA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-06",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-06:2",
+            "canonical_order": "ACB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-08",
+            "category": "language",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-08:2",
+            "canonical_order": "CAB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-07",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-07:2",
+            "canonical_order": "BAC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-05",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-05:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-03",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-03:2",
+            "canonical_order": "ACB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-06",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-06:2",
+            "canonical_order": "CAB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-05",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-05:0",
+            "canonical_order": "BCA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-01",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-01:1",
+            "canonical_order": "CAB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "reasoning-05",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-05:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-03",
+            "category": "language",
+            "answer": "A",
+            "prediction": "B",
+            "correct": false,
+            "trial_id": "language-03:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-01",
+            "category": "context",
+            "answer": "A",
+            "prediction": "B",
+            "correct": false,
+            "trial_id": "context-01:0",
+            "canonical_order": "BAC",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-02",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-02:1",
+            "canonical_order": "CAB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-08",
+            "category": "context",
+            "answer": "B",
+            "prediction": "B",
+            "correct": true,
+            "trial_id": "context-08:2",
+            "canonical_order": "BAC",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-03",
+            "category": "language",
+            "answer": "B",
+            "prediction": "B",
+            "correct": true,
+            "trial_id": "language-03:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-02",
+            "category": "language",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-02:2",
+            "canonical_order": "ABC",
+            "canonical_answer": "B",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-04",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-04:1",
+            "canonical_order": "BAC",
+            "canonical_answer": "B",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "language-07",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-07:1",
+            "canonical_order": "CBA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-04",
+            "category": "language",
+            "answer": "B",
+            "prediction": "B",
+            "correct": true,
+            "trial_id": "language-04:0",
+            "canonical_order": "BCA",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-03",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-03:0",
+            "canonical_order": "CBA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-07",
+            "category": "language",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-07:0",
+            "canonical_order": "ACB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-08",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-08:1",
+            "canonical_order": "CBA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "context-03",
+            "category": "context",
+            "answer": "A",
+            "prediction": null,
+            "correct": false,
+            "trial_id": "context-03:1",
+            "canonical_order": "CAB",
+            "canonical_answer": "C",
+            "canonical_prediction": null
+          },
+          {
+            "id": "language-01",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-01:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "reasoning-06",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-06:0",
+            "canonical_order": "CBA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "context-04",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-04:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-08",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-08:0",
+            "canonical_order": "BAC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "language-05",
+            "category": "language",
+            "answer": "B",
+            "prediction": "B",
+            "correct": true,
+            "trial_id": "language-05:2",
+            "canonical_order": "ABC",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-06",
+            "category": "language",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-06:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-06",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-06:1",
+            "canonical_order": "BCA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-08",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-08:1",
+            "canonical_order": "ACB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-04",
+            "category": "context",
+            "answer": "C",
+            "prediction": "B",
+            "correct": false,
+            "trial_id": "context-04:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-01",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-01:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-05",
+            "category": "context",
+            "answer": "B",
+            "prediction": "A",
+            "correct": false,
+            "trial_id": "context-05:1",
+            "canonical_order": "CAB",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-01",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-01:1",
+            "canonical_order": "ACB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "reasoning-07",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": null,
+            "correct": false,
+            "trial_id": "reasoning-07:0",
+            "canonical_order": "BAC",
+            "canonical_answer": "B",
+            "canonical_prediction": null
+          },
+          {
+            "id": "reasoning-04",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-04:0",
+            "canonical_order": "CBA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-08",
+            "category": "language",
+            "answer": "C",
+            "prediction": "B",
+            "correct": false,
+            "trial_id": "language-08:1",
+            "canonical_order": "BCA",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "language-01",
+            "category": "language",
+            "answer": "B",
+            "prediction": "B",
+            "correct": true,
+            "trial_id": "language-01:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-06",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-06:0",
+            "canonical_order": "ABC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-07",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-07:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "B",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-01",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-01:2",
+            "canonical_order": "CBA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "context-07",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-07:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-06",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-06:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-05",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-05:1",
+            "canonical_order": "CAB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-02",
+            "category": "context",
+            "answer": "B",
+            "prediction": null,
+            "correct": false,
+            "trial_id": "context-02:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "A",
+            "canonical_prediction": null
+          },
+          {
+            "id": "reasoning-02",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-02:0",
+            "canonical_order": "ACB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-02",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-02:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-04",
+            "category": "language",
+            "answer": "A",
+            "prediction": "A",
+            "correct": true,
+            "trial_id": "language-04:1",
+            "canonical_order": "CAB",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-03",
+            "category": "context",
+            "answer": "C",
+            "prediction": null,
+            "correct": false,
+            "trial_id": "context-03:2",
+            "canonical_order": "ABC",
+            "canonical_answer": "C",
+            "canonical_prediction": null
+          },
+          {
+            "id": "language-08",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-08:0",
+            "canonical_order": "ABC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "language-05",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-05:0",
+            "canonical_order": "BCA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-03",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-03:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "context-07",
+            "category": "context",
+            "answer": "A",
+            "prediction": null,
+            "correct": false,
+            "trial_id": "context-07:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "B",
+            "canonical_prediction": null
+          },
+          {
+            "id": "context-03",
+            "category": "context",
+            "answer": "B",
+            "prediction": null,
+            "correct": false,
+            "trial_id": "context-03:0",
+            "canonical_order": "BCA",
+            "canonical_answer": "C",
+            "canonical_prediction": null
+          }
+        ],
+        "displayed_gold_position": {
+          "A": {
+            "n": 24,
+            "correct": 1,
+            "invalid": 3
+          },
+          "B": {
+            "n": 24,
+            "correct": 5,
+            "invalid": 3
+          },
+          "C": {
+            "n": 24,
+            "correct": 19,
+            "invalid": 3
+          }
+        },
+        "displayed_prediction_counts": {
+          "A": 2,
+          "B": 9,
+          "C": 52,
+          "invalid": 9
+        },
+        "question_level": {
+          "n": 24,
+          "all_three_correct": 0,
+          "all_three_valid": 19,
+          "canonical_consistent_valid": 0
+        },
+        "server_peak_rss_kib": 625792
+      },
+      "completed_at_utc": "2026-12-24T17:28:35.952504+00:00"
+    },
+    "Q8_0": {
+      "model_bytes": 675710816,
+      "model_sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+      "throughput": {
+        "prefill": {
+          "tokens_sec": 375.074,
+          "standard_deviation": 11.906,
+          "samples_tokens_sec": [
+            379.064,
+            378.851,
+            383.171,
+            353.999,
+            380.284
+          ],
+          "build_commit_reported": "0dc183905",
+          "backends": "CPU",
+          "n_batch_reported": 512,
+          "n_ubatch_reported": 128,
+          "n_ctx_reported": null,
+          "n_gpu_layers_reported": 0,
+          "n_threads_reported": 2,
+          "cpu_info": "AMD EPYC 9V45 96-Core Processor",
+          "gpu_info": ""
+        },
+        "decode": {
+          "tokens_sec": 70.598,
+          "standard_deviation": 1.135,
+          "samples_tokens_sec": [
+            71.2365,
+            70.4017,
+            71.4015,
+            71.2543,
+            68.6938
+          ],
+          "build_commit_reported": "0dc183905",
+          "backends": "CPU",
+          "n_batch_reported": 512,
+          "n_ubatch_reported": 128,
+          "n_ctx_reported": null,
+          "n_gpu_layers_reported": 0,
+          "n_threads_reported": 2,
+          "cpu_info": "AMD EPYC 9V45 96-Core Processor",
+          "gpu_info": ""
+        }
+      },
+      "quality": {
+        "scores": {
+          "all": {
+            "n": 72,
+            "correct": 25,
+            "invalid": 1
+          },
+          "context": {
+            "n": 24,
+            "correct": 7,
+            "invalid": 0
+          },
+          "language": {
+            "n": 24,
+            "correct": 11,
+            "invalid": 1
+          },
+          "reasoning": {
+            "n": 24,
+            "correct": 7,
+            "invalid": 0
+          }
+        },
+        "items": [
+          {
+            "id": "reasoning-06",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-06:1",
+            "canonical_order": "BAC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-02",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-02:2",
+            "canonical_order": "BAC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-01",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-01:2",
+            "canonical_order": "ABC",
+            "canonical_answer": "B",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-03",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-03:1",
+            "canonical_order": "BAC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-05",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-05:2",
+            "canonical_order": "ABC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-08",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-08:0",
+            "canonical_order": "ACB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "reasoning-05",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-05:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-04",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-04:2",
+            "canonical_order": "ACB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-06",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-06:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-02",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-02:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-08",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-08:2",
+            "canonical_order": "CBA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-07",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-07:1",
+            "canonical_order": "ACB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-02",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-02:0",
+            "canonical_order": "BCA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-04",
+            "category": "language",
+            "answer": "C",
+            "prediction": null,
+            "correct": false,
+            "trial_id": "language-04:2",
+            "canonical_order": "ABC",
+            "canonical_answer": "C",
+            "canonical_prediction": null
+          },
+          {
+            "id": "reasoning-02",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-02:1",
+            "canonical_order": "CBA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "context-04",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-04:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "B",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-07",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-07:2",
+            "canonical_order": "CBA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-01",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-01:0",
+            "canonical_order": "BCA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-06",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-06:2",
+            "canonical_order": "ACB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-08",
+            "category": "language",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-08:2",
+            "canonical_order": "CAB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-07",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-07:2",
+            "canonical_order": "BAC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-05",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-05:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-03",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-03:2",
+            "canonical_order": "ACB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-06",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-06:2",
+            "canonical_order": "CAB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-05",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-05:0",
+            "canonical_order": "BCA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-01",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-01:1",
+            "canonical_order": "CAB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "reasoning-05",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-05:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-03",
+            "category": "language",
+            "answer": "A",
+            "prediction": "A",
+            "correct": true,
+            "trial_id": "language-03:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "context-01",
+            "category": "context",
+            "answer": "A",
+            "prediction": "B",
+            "correct": false,
+            "trial_id": "context-01:0",
+            "canonical_order": "BAC",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-02",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-02:1",
+            "canonical_order": "CAB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-08",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-08:2",
+            "canonical_order": "BAC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "language-03",
+            "category": "language",
+            "answer": "B",
+            "prediction": "B",
+            "correct": true,
+            "trial_id": "language-03:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-02",
+            "category": "language",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-02:2",
+            "canonical_order": "ABC",
+            "canonical_answer": "B",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-04",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-04:1",
+            "canonical_order": "BAC",
+            "canonical_answer": "B",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "language-07",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-07:1",
+            "canonical_order": "CBA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-04",
+            "category": "language",
+            "answer": "B",
+            "prediction": "B",
+            "correct": true,
+            "trial_id": "language-04:0",
+            "canonical_order": "BCA",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-03",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-03:0",
+            "canonical_order": "CBA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-07",
+            "category": "language",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-07:0",
+            "canonical_order": "ACB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-08",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-08:1",
+            "canonical_order": "CBA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "context-03",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-03:1",
+            "canonical_order": "CAB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-01",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-01:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "reasoning-06",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "B",
+            "correct": false,
+            "trial_id": "reasoning-06:0",
+            "canonical_order": "CBA",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-04",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-04:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-08",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-08:0",
+            "canonical_order": "BAC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "language-05",
+            "category": "language",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-05:2",
+            "canonical_order": "ABC",
+            "canonical_answer": "B",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "language-06",
+            "category": "language",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-06:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-06",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-06:1",
+            "canonical_order": "BCA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-08",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-08:1",
+            "canonical_order": "ACB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-04",
+            "category": "context",
+            "answer": "C",
+            "prediction": "B",
+            "correct": false,
+            "trial_id": "context-04:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-01",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-01:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-05",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-05:1",
+            "canonical_order": "CAB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-01",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-01:1",
+            "canonical_order": "ACB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "reasoning-07",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-07:0",
+            "canonical_order": "BAC",
+            "canonical_answer": "B",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-04",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-04:0",
+            "canonical_order": "CBA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-08",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-08:1",
+            "canonical_order": "BCA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-01",
+            "category": "language",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-01:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "context-06",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-06:0",
+            "canonical_order": "ABC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-07",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-07:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "B",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-01",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-01:2",
+            "canonical_order": "CBA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "context-07",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-07:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-06",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-06:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-05",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-05:1",
+            "canonical_order": "CAB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-02",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-02:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "reasoning-02",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-02:0",
+            "canonical_order": "ACB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-02",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-02:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-04",
+            "category": "language",
+            "answer": "A",
+            "prediction": "A",
+            "correct": true,
+            "trial_id": "language-04:1",
+            "canonical_order": "CAB",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-03",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-03:2",
+            "canonical_order": "ABC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "language-08",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-08:0",
+            "canonical_order": "ABC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "language-05",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-05:0",
+            "canonical_order": "BCA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-03",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-03:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "context-07",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-07:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "context-03",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-03:0",
+            "canonical_order": "BCA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          }
+        ],
+        "displayed_gold_position": {
+          "A": {
+            "n": 24,
+            "correct": 2,
+            "invalid": 0
+          },
+          "B": {
+            "n": 24,
+            "correct": 2,
+            "invalid": 0
+          },
+          "C": {
+            "n": 24,
+            "correct": 21,
+            "invalid": 1
+          }
+        },
+        "displayed_prediction_counts": {
+          "A": 2,
+          "B": 5,
+          "C": 64,
+          "invalid": 1
+        },
+        "question_level": {
+          "n": 24,
+          "all_three_correct": 1,
+          "all_three_valid": 23,
+          "canonical_consistent_valid": 1
+        },
+        "server_peak_rss_kib": 775276
+      },
+      "completed_at_utc": "2026-12-24T17:28:59.060073+00:00"
+    },
+    "FP16": {
+      "model_bytes": 1266425696,
+      "model_sha256": "8e0ae26000627ed62de0e78e41860af70094558b9d2913385c842a6aa06cf3fc",
+      "throughput": {
+        "prefill": {
+          "tokens_sec": 214.996,
+          "standard_deviation": 6.725,
+          "samples_tokens_sec": [
+            214.229,
+            212.157,
+            207.381,
+            215.544,
+            225.671
+          ],
+          "build_commit_reported": "0dc183905",
+          "backends": "CPU",
+          "n_batch_reported": 512,
+          "n_ubatch_reported": 128,
+          "n_ctx_reported": null,
+          "n_gpu_layers_reported": 0,
+          "n_threads_reported": 2,
+          "cpu_info": "AMD EPYC 9V45 96-Core Processor",
+          "gpu_info": ""
+        },
+        "decode": {
+          "tokens_sec": 53.438,
+          "standard_deviation": 3.774,
+          "samples_tokens_sec": [
+            54.9073,
+            55.5163,
+            53.7112,
+            56.1706,
+            46.8842
+          ],
+          "build_commit_reported": "0dc183905",
+          "backends": "CPU",
+          "n_batch_reported": 512,
+          "n_ubatch_reported": 128,
+          "n_ctx_reported": null,
+          "n_gpu_layers_reported": 0,
+          "n_threads_reported": 2,
+          "cpu_info": "AMD EPYC 9V45 96-Core Processor",
+          "gpu_info": ""
+        }
+      },
+      "quality": {
+        "scores": {
+          "all": {
+            "n": 72,
+            "correct": 25,
+            "invalid": 1
+          },
+          "context": {
+            "n": 24,
+            "correct": 8,
+            "invalid": 0
+          },
+          "language": {
+            "n": 24,
+            "correct": 10,
+            "invalid": 1
+          },
+          "reasoning": {
+            "n": 24,
+            "correct": 7,
+            "invalid": 0
+          }
+        },
+        "items": [
+          {
+            "id": "reasoning-06",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-06:1",
+            "canonical_order": "BAC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-02",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-02:2",
+            "canonical_order": "BAC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-01",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-01:2",
+            "canonical_order": "ABC",
+            "canonical_answer": "B",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-03",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-03:1",
+            "canonical_order": "BAC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-05",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-05:2",
+            "canonical_order": "ABC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-08",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-08:0",
+            "canonical_order": "ACB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "reasoning-05",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-05:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-04",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-04:2",
+            "canonical_order": "ACB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-06",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-06:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-02",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-02:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-08",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-08:2",
+            "canonical_order": "CBA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-07",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-07:1",
+            "canonical_order": "ACB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-02",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-02:0",
+            "canonical_order": "BCA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-04",
+            "category": "language",
+            "answer": "C",
+            "prediction": null,
+            "correct": false,
+            "trial_id": "language-04:2",
+            "canonical_order": "ABC",
+            "canonical_answer": "C",
+            "canonical_prediction": null
+          },
+          {
+            "id": "reasoning-02",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-02:1",
+            "canonical_order": "CBA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "context-04",
+            "category": "context",
+            "answer": "B",
+            "prediction": "B",
+            "correct": true,
+            "trial_id": "context-04:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "reasoning-07",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-07:2",
+            "canonical_order": "CBA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-01",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-01:0",
+            "canonical_order": "BCA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-06",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-06:2",
+            "canonical_order": "ACB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-08",
+            "category": "language",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-08:2",
+            "canonical_order": "CAB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-07",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-07:2",
+            "canonical_order": "BAC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-05",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-05:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-03",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-03:2",
+            "canonical_order": "ACB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-06",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-06:2",
+            "canonical_order": "CAB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-05",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-05:0",
+            "canonical_order": "BCA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-01",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-01:1",
+            "canonical_order": "CAB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "reasoning-05",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-05:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-03",
+            "category": "language",
+            "answer": "A",
+            "prediction": "B",
+            "correct": false,
+            "trial_id": "language-03:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-01",
+            "category": "context",
+            "answer": "A",
+            "prediction": "B",
+            "correct": false,
+            "trial_id": "context-01:0",
+            "canonical_order": "BAC",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-02",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-02:1",
+            "canonical_order": "CAB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-08",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-08:2",
+            "canonical_order": "BAC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "language-03",
+            "category": "language",
+            "answer": "B",
+            "prediction": "B",
+            "correct": true,
+            "trial_id": "language-03:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-02",
+            "category": "language",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-02:2",
+            "canonical_order": "ABC",
+            "canonical_answer": "B",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-04",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-04:1",
+            "canonical_order": "BAC",
+            "canonical_answer": "B",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "language-07",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-07:1",
+            "canonical_order": "CBA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-04",
+            "category": "language",
+            "answer": "B",
+            "prediction": "B",
+            "correct": true,
+            "trial_id": "language-04:0",
+            "canonical_order": "BCA",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-03",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-03:0",
+            "canonical_order": "CBA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-07",
+            "category": "language",
+            "answer": "B",
+            "prediction": "B",
+            "correct": true,
+            "trial_id": "language-07:0",
+            "canonical_order": "ACB",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-08",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-08:1",
+            "canonical_order": "CBA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "context-03",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-03:1",
+            "canonical_order": "CAB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-01",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-01:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "reasoning-06",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "B",
+            "correct": false,
+            "trial_id": "reasoning-06:0",
+            "canonical_order": "CBA",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-04",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-04:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-08",
+            "category": "reasoning",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "reasoning-08:0",
+            "canonical_order": "BAC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "language-05",
+            "category": "language",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-05:2",
+            "canonical_order": "ABC",
+            "canonical_answer": "B",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "language-06",
+            "category": "language",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-06:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-06",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-06:1",
+            "canonical_order": "BCA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "reasoning-08",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-08:1",
+            "canonical_order": "ACB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-04",
+            "category": "context",
+            "answer": "C",
+            "prediction": "B",
+            "correct": false,
+            "trial_id": "context-04:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-01",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-01:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-05",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-05:1",
+            "canonical_order": "CAB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-01",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-01:1",
+            "canonical_order": "ACB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "reasoning-07",
+            "category": "reasoning",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-07:0",
+            "canonical_order": "BAC",
+            "canonical_answer": "B",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "reasoning-04",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-04:0",
+            "canonical_order": "CBA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-08",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-08:1",
+            "canonical_order": "BCA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-01",
+            "category": "language",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-01:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "context-06",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-06:0",
+            "canonical_order": "ABC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-07",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-07:1",
+            "canonical_order": "ABC",
+            "canonical_answer": "B",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "context-01",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-01:2",
+            "canonical_order": "CBA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "context-07",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-07:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "language-06",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-06:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-05",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-05:1",
+            "canonical_order": "CAB",
+            "canonical_answer": "B",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-02",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-02:0",
+            "canonical_order": "CAB",
+            "canonical_answer": "A",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "reasoning-02",
+            "category": "reasoning",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "reasoning-02:0",
+            "canonical_order": "ACB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-02",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-02:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-04",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-04:1",
+            "canonical_order": "CAB",
+            "canonical_answer": "C",
+            "canonical_prediction": "B"
+          },
+          {
+            "id": "context-03",
+            "category": "context",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "context-03:2",
+            "canonical_order": "ABC",
+            "canonical_answer": "C",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "language-08",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-08:0",
+            "canonical_order": "ABC",
+            "canonical_answer": "A",
+            "canonical_prediction": "C"
+          },
+          {
+            "id": "language-05",
+            "category": "language",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "language-05:0",
+            "canonical_order": "BCA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "language-03",
+            "category": "language",
+            "answer": "C",
+            "prediction": "C",
+            "correct": true,
+            "trial_id": "language-03:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "A",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "context-07",
+            "category": "context",
+            "answer": "A",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-07:2",
+            "canonical_order": "BCA",
+            "canonical_answer": "B",
+            "canonical_prediction": "A"
+          },
+          {
+            "id": "context-03",
+            "category": "context",
+            "answer": "B",
+            "prediction": "C",
+            "correct": false,
+            "trial_id": "context-03:0",
+            "canonical_order": "BCA",
+            "canonical_answer": "C",
+            "canonical_prediction": "A"
+          }
+        ],
+        "displayed_gold_position": {
+          "A": {
+            "n": 24,
+            "correct": 0,
+            "invalid": 0
+          },
+          "B": {
+            "n": 24,
+            "correct": 4,
+            "invalid": 0
+          },
+          "C": {
+            "n": 24,
+            "correct": 21,
+            "invalid": 1
+          }
+        },
+        "displayed_prediction_counts": {
+          "A": 0,
+          "B": 8,
+          "C": 63,
+          "invalid": 1
+        },
+        "question_level": {
+          "n": 24,
+          "all_three_correct": 0,
+          "all_three_valid": 23,
+          "canonical_consistent_valid": 0
+        },
+        "server_peak_rss_kib": 1351260
+      },
+      "completed_at_utc": "2026-12-24T17:29:38.416057+00:00"
+    }
+  },
+  "quality_protocol": {
+    "name": "counterbalanced-v2",
+    "base_questions": 24,
+    "presentations": 72,
+    "schedule_sha256": "c4871caeb2a78bd632cb525e1b579c886e0b47a76efae0ac8af16ff70265da2a",
+    "schedule": [
+      {
+        "trial_id": "reasoning-06:1",
+        "prompt_sha256": "6c685589a2e3bde256f6f795261fc3e39ce3fd2cef681fa1815faf0a0ad3e144"
+      },
+      {
+        "trial_id": "reasoning-02:2",
+        "prompt_sha256": "31620f1fedd65518d48fbb123e623ee520ae7f2e42c9b92114166fbab209b17c"
+      },
+      {
+        "trial_id": "reasoning-01:2",
+        "prompt_sha256": "444f0110e99947318f7c40cbb59e5d736bfed0962dec8024a27a645d6c0e044c"
+      },
+      {
+        "trial_id": "reasoning-03:1",
+        "prompt_sha256": "9dd3e5d3ade16cc234a8d3ac2e22bab41797840f8df9a0d587dbf003079f0fd1"
+      },
+      {
+        "trial_id": "context-05:2",
+        "prompt_sha256": "9142e3b5ba70ac084ddadc90dcb75058574c1bb9457aca7c92c9e04716acfc2e"
+      },
+      {
+        "trial_id": "context-08:0",
+        "prompt_sha256": "c831219240e72c38c492b82b74db6194efa742fd100b2781d176b47ecd79a33c"
+      },
+      {
+        "trial_id": "reasoning-05:1",
+        "prompt_sha256": "0eb82cfa3b90cbf2f89362f289dc5a53658be22676a07ca89ca4cce7b59d5ff7"
+      },
+      {
+        "trial_id": "reasoning-04:2",
+        "prompt_sha256": "328f9abe64a2039c4f59b9a82a657f694267c023086c2ff86d5048c194733dcf"
+      },
+      {
+        "trial_id": "language-06:1",
+        "prompt_sha256": "f45f57c4a6e86b4aa86b5eacb8a490bc3b5fadd9b536099e59e9c5ef45e1ca3c"
+      },
+      {
+        "trial_id": "context-02:1",
+        "prompt_sha256": "264e24097583e57a47d46d54761a3c90b31e0ccd8a3c5964cd0c333856e0df14"
+      },
+      {
+        "trial_id": "reasoning-08:2",
+        "prompt_sha256": "8a5b31daa82d67eebc6220f4022cf36ec0da640cd60b743750af7ff241a7c293"
+      },
+      {
+        "trial_id": "reasoning-07:1",
+        "prompt_sha256": "5a784d3015e22da70cab6e25ad71f91f64d1944cc9a726243becc0c4e0f66261"
+      },
+      {
+        "trial_id": "language-02:0",
+        "prompt_sha256": "e087c86efcb5b1ece413a70cf28a62d6208007041a32deed5b4c6763f67635f6"
+      },
+      {
+        "trial_id": "language-04:2",
+        "prompt_sha256": "faf80246a3a269c7a6c1b8a87cebf60ed0e8ad52ed27d6f178b5597f0e171eb0"
+      },
+      {
+        "trial_id": "reasoning-02:1",
+        "prompt_sha256": "1d4bf46f6047148194aef2f3b17785ea9e25856da9eceefa6073bd53ad41e04e"
+      },
+      {
+        "trial_id": "context-04:1",
+        "prompt_sha256": "9156d2420d38b67a554aa0001a7f26d60befdecac5055681001da5b826e9033c"
+      },
+      {
+        "trial_id": "reasoning-07:2",
+        "prompt_sha256": "f2e84093a6724d4a811ae485b0842b7fa87a43473f23d1a09a476ce88c1ae3fe"
+      },
+      {
+        "trial_id": "reasoning-01:0",
+        "prompt_sha256": "a1abc0a964e5ad5b9c3f1edad742682d193848da55bbf0db6bd3401c53ca4577"
+      },
+      {
+        "trial_id": "reasoning-06:2",
+        "prompt_sha256": "452280602e45399c1fc9e1f00e6300fdb3732d7e204955fb6ca7fe01bf4c4d87"
+      },
+      {
+        "trial_id": "language-08:2",
+        "prompt_sha256": "ce5402f2416561298fba7caf5fb2595731c5e0be27f69e88191359211980b828"
+      },
+      {
+        "trial_id": "language-07:2",
+        "prompt_sha256": "a7b8f89965c9c26c119b1dfe1012b02f667e84263f3f83065c45b5f62f831e9d"
+      },
+      {
+        "trial_id": "reasoning-05:2",
+        "prompt_sha256": "1e5b54f61a17e9e75a97e4ad643dab211388bb9fbd9ffb999b681bb6efae7160"
+      },
+      {
+        "trial_id": "reasoning-03:2",
+        "prompt_sha256": "d28e007e7e6c44f3980ce751cecd417a3da117e8fbaed54250be42f52e0cac4f"
+      },
+      {
+        "trial_id": "context-06:2",
+        "prompt_sha256": "1d5446eadfba29d154708acfd0cccbb5099bb4f125b033a17a30276a63062308"
+      },
+      {
+        "trial_id": "context-05:0",
+        "prompt_sha256": "5f5688d0d555f1ec73624f06a161f247ce612a6512db2fb364c61c78643520d1"
+      },
+      {
+        "trial_id": "reasoning-01:1",
+        "prompt_sha256": "b52287867d10bc7f164cf2426cc29df126eeeaa6f05b042f77307282f673c038"
+      },
+      {
+        "trial_id": "reasoning-05:0",
+        "prompt_sha256": "d5a6b9dc9bee86b86460e2d7871b8a2d7e2c7684d970a99b9d8e6e74010c9fe5"
+      },
+      {
+        "trial_id": "language-03:1",
+        "prompt_sha256": "57e7c5b1702441fd2d225be958b0aaf92ad95733686316693a96c134c3915c03"
+      },
+      {
+        "trial_id": "context-01:0",
+        "prompt_sha256": "6a822a89ef84e71d42905263f97c00bd929b798a5af465ad34a4578b5a7d3af8"
+      },
+      {
+        "trial_id": "language-02:1",
+        "prompt_sha256": "de14ded9f734a38a3ff2bbd0ba7258f6e3ed95236b16a89917927e8cb17d3f73"
+      },
+      {
+        "trial_id": "context-08:2",
+        "prompt_sha256": "022abeeaab1486c911e56bd055c5bf5fae73acdbf458913cc97bf6db81453a74"
+      },
+      {
+        "trial_id": "language-03:0",
+        "prompt_sha256": "ae197f22d82ff2193bd8f8ea0ed2d800b493afd589fe0a21dca606ad6067c205"
+      },
+      {
+        "trial_id": "language-02:2",
+        "prompt_sha256": "47a506e71e97369eedd760264b1f6d309f37e829e0860d77fb89302186fed681"
+      },
+      {
+        "trial_id": "reasoning-04:1",
+        "prompt_sha256": "825e73d6a7543af9812a3606365bac2b9b593bd124abe0bb31b544769619d856"
+      },
+      {
+        "trial_id": "language-07:1",
+        "prompt_sha256": "fd24fd7bf7ada3efd628ecfedd9ee8e90ac5d0050aace01cb60c220c50a24feb"
+      },
+      {
+        "trial_id": "language-04:0",
+        "prompt_sha256": "0bd6661b2422c2292d72cf4fd9a5a8b5bc6652f8baa8521cca4bc8ceed7f5e44"
+      },
+      {
+        "trial_id": "reasoning-03:0",
+        "prompt_sha256": "279675bf935b74ba779635a74474a167885a1a1a0c8fba41efe2f6c34c992146"
+      },
+      {
+        "trial_id": "language-07:0",
+        "prompt_sha256": "73c985106b7add0786d0f3659ed8cfd3a893cbdf209999e53322ff47d4e555ac"
+      },
+      {
+        "trial_id": "context-08:1",
+        "prompt_sha256": "8ed510bdf867d9834c6fafa97c7dcb898b28b588649b62209b34f31647f56dfe"
+      },
+      {
+        "trial_id": "context-03:1",
+        "prompt_sha256": "7d7bd59516cd19647b3a7ea332b44ad6705688c5c39671fe6a48d5ca790e8097"
+      },
+      {
+        "trial_id": "language-01:0",
+        "prompt_sha256": "b2278603093d443835cba773deaf4e6a544b57dc5132681ea2fac1f637f48792"
+      },
+      {
+        "trial_id": "reasoning-06:0",
+        "prompt_sha256": "94d808b5a8a6418643b40f4a4d4f4b2ba831d28b586412eda2fe352b29f33fb6"
+      },
+      {
+        "trial_id": "context-04:2",
+        "prompt_sha256": "2488e31af56d6c4b77129e99914b7da1e07972134984afd324ef8204fc1be1c0"
+      },
+      {
+        "trial_id": "reasoning-08:0",
+        "prompt_sha256": "bc57f4894c467f67adf222855913f2536df042ff41b0c8a2a683567adde7d436"
+      },
+      {
+        "trial_id": "language-05:2",
+        "prompt_sha256": "c33555b0b70ddb9d628bf810c520b746481fa381980e7c44daa63ab1553e422c"
+      },
+      {
+        "trial_id": "language-06:0",
+        "prompt_sha256": "2ca3cbae6ee3b5db1c6629d1707b34f1877ef315c1c2a3760ffaa894564d65a9"
+      },
+      {
+        "trial_id": "context-06:1",
+        "prompt_sha256": "45efe593374d9f4c54a9158839be928e35bcaf20de0f8248f900aca04cbdb689"
+      },
+      {
+        "trial_id": "reasoning-08:1",
+        "prompt_sha256": "9806049c85be5d8b462e4515fc83834e302a0a2e8de06029fbdfca68f7db5804"
+      },
+      {
+        "trial_id": "context-04:0",
+        "prompt_sha256": "9e86b193160f996a6532b2719c91228248fa976dcdf65561759698c36996cada"
+      },
+      {
+        "trial_id": "language-01:1",
+        "prompt_sha256": "c388cb2c4f737950173da3ffae3bd9993cfbe0faefe749a0fa296a5fd3a061bb"
+      },
+      {
+        "trial_id": "context-05:1",
+        "prompt_sha256": "d8efb64c87eb33bd8df0e9bb745800787da140842a4696721ad53b9f5d5efbf8"
+      },
+      {
+        "trial_id": "context-01:1",
+        "prompt_sha256": "4e5467cc36ec061e9423918b1b4b06a5aa53128f2563e7f5df1e8669efff71a4"
+      },
+      {
+        "trial_id": "reasoning-07:0",
+        "prompt_sha256": "b7805740a613fd0dff60e4af4065f774a6ecc444f9eb887e97e90295bedefa31"
+      },
+      {
+        "trial_id": "reasoning-04:0",
+        "prompt_sha256": "352d3d5554c48e809eee1bfac94359714cb21e40b8cca511654ff275e0418986"
+      },
+      {
+        "trial_id": "language-08:1",
+        "prompt_sha256": "18bbb8646e8efe23e10672d44c7f20aa42f31a8aa2d27ff8fdef883b483e9e61"
+      },
+      {
+        "trial_id": "language-01:2",
+        "prompt_sha256": "2f095794ed854f4af48388743dad7ebbead9b5dcfbc1245e8f83389cf8bad222"
+      },
+      {
+        "trial_id": "context-06:0",
+        "prompt_sha256": "764f497e8e09d7a7819e5a44c9ac2cacc091e4fe3958a862c7925c0bd9c63aa8"
+      },
+      {
+        "trial_id": "context-07:1",
+        "prompt_sha256": "999a8bc5eade913cdb339a794568dbc6bbca76c2a73f7eaa45b2ddb3babfcccb"
+      },
+      {
+        "trial_id": "context-01:2",
+        "prompt_sha256": "8b2cc8db62ec719cacf9307afe672f1f3337b6d8ac6dc8e857cd966869445b3e"
+      },
+      {
+        "trial_id": "context-07:0",
+        "prompt_sha256": "809f27c29c86cadb38b0ca17b1704ed3b446935b92eb275d2c62e651fe4572d9"
+      },
+      {
+        "trial_id": "language-06:2",
+        "prompt_sha256": "21dca6b6b3ce953cc50e3a47d0bc301a49b7d5e00f7cc2d7008cb2cf180b2fde"
+      },
+      {
+        "trial_id": "language-05:1",
+        "prompt_sha256": "f70102861c4f43201dc5f7f981eb6d8f64e98f51c0d1d6b87219991b33afbdd7"
+      },
+      {
+        "trial_id": "context-02:0",
+        "prompt_sha256": "5fce80bdfea09edd9203c0e8178d57dbe845bd6d693ffb0c8640ae1757e3d842"
+      },
+      {
+        "trial_id": "reasoning-02:0",
+        "prompt_sha256": "df45153a1907c9ae3bec83fe37ecb019c6f5b3539f3efd62d8c298b8f387cc46"
+      },
+      {
+        "trial_id": "context-02:2",
+        "prompt_sha256": "fe42f047a831b83aff74083e6185986b2f1a065338caa391d85a719452a73e77"
+      },
+      {
+        "trial_id": "language-04:1",
+        "prompt_sha256": "0661a22657bfa8138afe39d9ce0885638ecc41204b64189a8458414341969572"
+      },
+      {
+        "trial_id": "context-03:2",
+        "prompt_sha256": "2958da74785fb401e7c3d96be0f1ed30aa81a98944c734fb51681bc25d092793"
+      },
+      {
+        "trial_id": "language-08:0",
+        "prompt_sha256": "668fc44524d3388f178edd41738ee96bca9ee0bd2aa6bd6e7b8fb2e67d27cc89"
+      },
+      {
+        "trial_id": "language-05:0",
+        "prompt_sha256": "1a47f47fe3237a9768f4ccd2d902497288ef69d7dfed3975579b11e4181a0444"
+      },
+      {
+        "trial_id": "language-03:2",
+        "prompt_sha256": "c2013fc96218aff979cf6abd7a9fb49183a0730cc73db7c28f48284cc579a945"
+      },
+      {
+        "trial_id": "context-07:2",
+        "prompt_sha256": "b7598de152963b01e1e1b44745c0beb9a73be62b307ad500d086483d7ea68b44"
+      },
+      {
+        "trial_id": "context-03:0",
+        "prompt_sha256": "e3ba32859337fe556374e80f7a7370ed2e7605a8eda172f43c40a409ab7317f6"
+      }
+    ]
+  },
+  "requested_formats": [
+    "Q4_K_M",
+    "Q8_0",
+    "FP16"
+  ]
+}

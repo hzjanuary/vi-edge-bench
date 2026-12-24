@@ -8,7 +8,7 @@ from pathlib import Path
 from viedgebench.report import markdown, read_measured, svg
 from viedgebench.runner import (
     BenchError, ROOT, choice, config, dataset, metrics_from_bench, render_prompt,
-    request, summarize, verify_model,
+    request, summarize, verify_model, counterbalanced_trials, summarize_counterbalanced, trial_manifest,
 )
 
 
@@ -31,6 +31,95 @@ class BenchTests(unittest.TestCase):
         self.assertEqual(score["scores"]["all"], {"n": 24, "correct": 23, "invalid": 1})
         with self.assertRaises(BenchError):
             summarize(rows, [])
+
+    def test_counterbalanced_schedule_balances_every_item_and_is_reproducible(self):
+        items = dataset()
+        trials, manifest = trial_manifest(items, 23, "counterbalanced-v2")
+        other, same = trial_manifest(items, 23, "counterbalanced-v2")
+        self.assertEqual(trials, other)
+        self.assertEqual(manifest, same)
+        self.assertEqual(manifest["schedule_sha256"],
+                         "c4871caeb2a78bd632cb525e1b579c886e0b47a76efae0ac8af16ff70265da2a")
+        self.assertEqual(len(trials), 72)
+        self.assertEqual(len({r["trial_id"] for r in trials}), 72)
+        self.assertNotEqual(manifest["schedule_sha256"],
+                            trial_manifest(items, 24, "counterbalanced-v2")[1]["schedule_sha256"])
+        for item in items:
+            rows = [r for r in trials if r["id"] == item["id"]]
+            self.assertEqual(Counter(r["answer"] for r in rows), {c: 1 for c in "ABC"})
+            for canonical in "ABC":
+                self.assertEqual({r["canonical_order"].index(canonical) for r in rows}, {0, 1, 2})
+            for r in rows:
+                self.assertEqual(r["options"]["ABC".index(r["answer"])],
+                                 item["options"]["ABC".index(item["answer"])])
+        fixed, fixed_meta = trial_manifest(items, 23, "fixed-v1")
+        self.assertEqual(fixed, items)
+        self.assertEqual(fixed_meta["presentations"], 24)
+
+    def test_counterbalanced_scoring_distinguishes_position_and_content(self):
+        rows = counterbalanced_trials(dataset(), 23)
+        always_a = summarize_counterbalanced(rows, ["A"] * len(rows))
+        self.assertEqual(always_a["scores"]["all"], {"n": 72, "correct": 24, "invalid": 0})
+        self.assertEqual(always_a["question_level"],
+                         {"n": 24, "all_three_correct": 0, "all_three_valid": 24,
+                          "canonical_consistent_valid": 0})
+        self.assertEqual(always_a["displayed_gold_position"]["A"]["correct"], 24)
+        self.assertEqual(always_a["displayed_gold_position"]["B"]["correct"], 0)
+        perfect = summarize_counterbalanced(rows, [r["answer"] for r in rows])
+        self.assertEqual(perfect["question_level"],
+                         {"n": 24, "all_three_correct": 24, "all_three_valid": 24,
+                          "canonical_consistent_valid": 24})
+        self.assertEqual([r["canonical_prediction"] for r in perfect["items"]],
+                         [r["canonical_answer"] for r in perfect["items"]])
+        wrong_but_consistent = ["ABC"[r["canonical_order"].index(
+            "ABC"[("ABC".index(r["canonical_answer"]) + 1) % 3])] for r in rows]
+        wrong = summarize_counterbalanced(rows, wrong_but_consistent)
+        self.assertEqual(wrong["question_level"]["canonical_consistent_valid"], 24)
+        self.assertEqual(wrong["question_level"]["all_three_correct"], 0)
+        invalid = summarize_counterbalanced(rows, [None] + [r["answer"] for r in rows[1:]])
+        self.assertEqual(invalid["scores"]["all"]["invalid"], 1)
+        self.assertEqual(invalid["question_level"]["all_three_correct"], 23)
+        self.assertEqual(invalid["question_level"]["canonical_consistent_valid"], 23)
+        with self.assertRaises(BenchError):
+            summarize_counterbalanced(rows[:-1], ["A"] * 71)
+
+    def test_counterbalanced_report_exposes_partial_results_and_position_scores(self):
+        trials, manifest = trial_manifest(dataset(), 23, "counterbalanced-v2")
+        result = {
+            "host": {"cpu_reported": "Fixture only", "system": "Linux", "machine": "x86_64"},
+            "settings": config(), "llama_cpp": "test-only",
+            "quality_protocol": manifest, "requested_formats": ["Q4_K_M", "FP16"],
+            "formats": {"Q4_K_M": {"model_bytes": 1,
+                "quality": {**summarize_counterbalanced(trials, ["A"] * 72),
+                            "server_peak_rss_kib": None}}},
+        }
+        rendered = markdown(result)
+        self.assertIn("Partial run", rendered)
+        self.assertIn("24/72", rendered)
+        self.assertIn("| Q4_K_M | 24/24 | 0/24 | 0/24 | 0/24 | 0/24 |", rendered)
+
+    def test_published_counterbalanced_evidence_recomputes_from_trials(self):
+        result = read_measured(ROOT / "results" / "cloud-cpu-counterbalanced-v2.json")
+        items, expected = trial_manifest(dataset(), result["settings"]["seed"], "counterbalanced-v2")
+        self.assertEqual(result["quality_protocol"], expected)
+        self.assertEqual(result["dataset_sha256"],
+                         hashlib.sha256((ROOT / "data" / "vi-synthetic-v1.jsonl").read_bytes()).hexdigest())
+        self.assertEqual(result["host"]["cpu_affinity"], [7, 8])
+        self.assertEqual(result["settings"]["gpu_layers"], 0)
+        self.assertEqual(set(result["formats"]), {"FP16", "Q8_0", "Q4_K_M"})
+        lock = json.loads((ROOT / "config" / "models.json").read_text())
+        for label, row in result["formats"].items():
+            self.assertEqual(row["model_sha256"], lock["formats"][label]["sha256"])
+            measured = row["quality"]
+            self.assertEqual([r["trial_id"] for r in measured["items"]],
+                             [r["trial_id"] for r in items])
+            rescored = summarize_counterbalanced(items, [r["prediction"] for r in measured["items"]])
+            self.assertEqual(rescored, {k: v for k, v in measured.items() if k != "server_peak_rss_kib"})
+            self.assertGreater(measured["server_peak_rss_kib"], 0)
+            self.assertEqual(row["throughput"]["prefill"]["n_gpu_layers_reported"], 0)
+            self.assertEqual(row["throughput"]["decode"]["n_gpu_layers_reported"], 0)
+            self.assertEqual(len(row["throughput"]["prefill"]["samples_tokens_sec"]), 5)
+            self.assertEqual(len(row["throughput"]["decode"]["samples_tokens_sec"]), 5)
 
     def test_file_verification_rejects_modified_and_non_gguf(self):
         with tempfile.TemporaryDirectory() as d:
