@@ -39,6 +39,14 @@ choice was **8/24**, including 3 invalid outputs counted wrong. The five timing
 repetitions fluctuated (sample SD 13.17 prefill and 5.38 decode tok/s), so this
 is a pilot, not a stable capacity estimate.
 
+The fixed answers are balanced (8 each for A, B and C). Recounting the
+published item-level predictions gives A: 0, B: 4, C: 17, invalid: 3.
+The strict score of 8/24 (33.3%) equals an always-one-letter baseline on
+this set. This concentration is a format/position-skew diagnostic for a
+single CPU run, not evidence of a quantization effect or a GPU quality score.
+A controlled comparison should rotate option positions and map predictions
+back to semantic answers, counting the 24 underlying questions only once.
+
 [Measured report](results/cloud-cpu-q4-pilot.md) ·
 [Raw measured JSON](results/cloud-cpu-q4-pilot.json) ·
 [Decode chart](results/cloud-cpu-q4-decode.svg)
