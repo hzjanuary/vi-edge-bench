@@ -57,3 +57,32 @@ This is peak resident process memory including resident file-backed weights,
 not allocated machine RAM, cold start memory, VRAM, or energy. A non-Linux or
 unavailable RSS reading becomes null rather than zero. No wattage or joules
 were measured. Side-by-side tables only compare data present in the run file.
+
+## Counterbalanced screening protocol (v2)
+
+Use `--quality-protocol counterbalanced-v2` for a controlled comparison that
+removes the fixed mapping of an item to a displayed answer letter. The
+untouched original 24-item screening fixture is the fixed evaluation set;
+there are no training or tuning items, and this is not an external holdout.
+For each question, a seed-and-item-ID SHA-256 ranking chooses an initial
+permutation; three cyclic rotations put each canonical option into each
+displayed position exactly once. The trials are interleaved by a separate
+deterministic SHA-256 ranking. This yields 72 total presentations across 24
+unique questions, with 24 gold answers at each of A, B and C.
+
+Each format receives the same ordered prompts with the same seed, model
+revision, runtime build, and inference settings. The output records each
+trial's order mapping, canonical answer/prediction, strict displayed-letter
+score, invalid count, gold-position-specific counts, displayed prediction
+frequency and the SHA-256 digest of the ordered prompt manifest. Raw generated
+text is not stored. An invalid answer remains invalid after remapping.
+
+Question-level diagnostics independently report all-three-correct,
+all-three-valid, and all-three-valid-and-same-canonical-option. Always choosing
+A yields 24/72 placements correct (exactly one per question), zero all-three-
+correct questions, and zero semantic-consistency questions. A model may be
+consistent yet wrong. The 72 presentations are correlated within each of the
+24 questions, so no independent-sample confidence intervals or population
+claims are appropriate. Cyclic rotations balance positions; they do not
+enumerate all six distractor orderings. The protocol is separate from the
+historical fixed-v1 pilot and must not be pooled with it.

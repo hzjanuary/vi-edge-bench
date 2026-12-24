@@ -9,8 +9,8 @@ from pathlib import Path
 
 from .report import write_report
 from .runner import (
-    BenchError, LABELS, ROOT, config, dataset, fetch_models, read_json,
-    render_prompt, run, summarize,
+    BenchError, LABELS, QUALITY_PROTOCOLS, ROOT, config, dataset, fetch_models, read_json,
+    render_prompt, run, summarize, trial_manifest, summarize_counterbalanced,
 )
 
 
@@ -46,6 +46,8 @@ def main():
     bench.add_argument("--gpu-layers", type=int)
     bench.add_argument("--format", choices=LABELS, action="append", dest="formats")
     bench.add_argument("--stage", choices=("both", "throughput", "quality"), default="both")
+    bench.add_argument("--quality-protocol", choices=QUALITY_PROTOCOLS, default="fixed-v1",
+                       help="Use counterbalanced-v2 for three option placements per question.")
     report = commands.add_parser("report", help="Render an actual measured JSON result.")
     report.add_argument("measured", type=Path)
     report.add_argument("--markdown", type=Path, required=True)
@@ -61,7 +63,12 @@ def main():
             for item in items:
                 render_prompt(item)
             scored = summarize(items, [None] * len(items))
-            print(json.dumps({"kind": "tooling_smoke_only", "questions": len(items),
+            trials, manifest = trial_manifest(items, config()["seed"], "counterbalanced-v2")
+            balanced = summarize_counterbalanced(trials, [None] * len(trials))
+            print(json.dumps({"counterbalanced_presentations": len(trials),
+                              "counterbalanced_schedule_sha256": manifest["schedule_sha256"],
+                              "counterbalanced_scoring_fixture_count": balanced["scores"]["all"]["n"],
+                              "kind": "tooling_smoke_only", "questions": len(items),
                               "label_counts": Counter(i["answer"] for i in items),
                               "scoring_fixture_count": scored["scores"]["all"]["n"],
                               "model_runs": 0}))
@@ -71,7 +78,8 @@ def main():
             fetch_models(args.models, read_json(ROOT / "config" / "models.json"), args.formats or LABELS)
         elif args.command == "run":
             run(config(args.config, threads=args.threads, gpu_layers=args.gpu_layers),
-                args.models, args.bin_dir, args.output, args.formats or LABELS, args.stage)
+                args.models, args.bin_dir, args.output, args.formats or LABELS, args.stage,
+                args.quality_protocol)
         else:
             write_report(args.measured, args.markdown, args.svg)
     except (OSError, ValueError, BenchError, subprocess.SubprocessError) as exc:
