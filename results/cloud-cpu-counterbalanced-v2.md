@@ -25,3 +25,19 @@ The quality figures describe an original synthetic fixed-choice screening fixtur
 | Q4_K_M | 1/24 | 5/24 | 19/24 | 0/24 | 0/24 |
 
 Each question contributes three cyclic answer placements, not three independent questions. An always-one-letter predictor scores exactly one placement per question (33.3%) but has zero all-three-correct and zero canonical-consistent-valid questions. Consistency alone does not establish correctness. No population inference.
+
+## Paired outcome diagnostic
+
+| Left / right | Both correct | Left only correct | Right only correct | Neither correct | Questions left > right | Questions right > left | Questions tied |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| FP16 / Q8_0 | 23 | 2 | 2 | 45 | 2 | 2 | 20 |
+| FP16 / Q4_K_M | 20 | 5 | 5 | 42 | 5 | 5 | 14 |
+| Q8_0 / Q4_K_M | 21 | 4 | 4 | 43 | 4 | 4 | 16 |
+
+| Left / right | Both invalid | Left only invalid | Right only invalid |
+| --- | ---: | ---: | ---: |
+| FP16 / Q8_0 | 1 | 0 | 0 |
+| FP16 / Q4_K_M | 1 | 0 | 8 |
+| Q8_0 / Q4_K_M | 1 | 0 | 8 |
+
+Placement outcomes are matched by trial; question comparisons sum strict correct placements within each question (0–3), with invalid answers counted wrong. Equal totals can hide different errors. Invalid-output counts are shown separately without excluding invalid trials from accuracy. These are descriptive paired counts on a disclosed, non-random screening fixture, not independent trials, confidence intervals, significance tests or evidence of equivalence.

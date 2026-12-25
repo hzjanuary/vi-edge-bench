@@ -66,6 +66,13 @@ placements (34.7%, near the fixed-letter 24/72 baseline). The displayed C
 prediction dominated across formats (FP16 63/72, Q8 64/72, Q4 52/72).
 Q4 also produced more invalid outputs (12.5%, versus 1.4% for FP16 and Q8).
 Equal strict scores do not establish equivalence between precision variants.
+Matching outcomes reveals that FP16 and Q4 differed on ten presentations:
+five correct only in FP16 and five correct only in Q4. Across the 24
+questions, each had more correct placements on five questions and tied
+on fourteen. Q4 had eight additional invalid responses on presentations
+that yielded valid choices in FP16 and Q8. The paired report below retains
+all invalid responses in the strict denominator; it does not infer
+population-level significance from the disclosed fixture.
 These findings diagnose position
 bias and poor cross-placement consistency even in FP16, rather than
 establishing a Vietnamese quality advantage for any quantization.
