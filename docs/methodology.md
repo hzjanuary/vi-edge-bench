@@ -86,3 +86,19 @@ consistent yet wrong. The 72 presentations are correlated within each of the
 claims are appropriate. Cyclic rotations balance positions; they do not
 enumerate all six distractor orderings. The protocol is separate from the
 historical fixed-v1 pilot and must not be pooled with it.
+
+
+### Paired outcome diagnostic
+
+The report pairs formats only within the same ordered trial manifest and
+checks complete groups of three placements. It reports both-correct,
+left-only-correct, right-only-correct, and neither-correct presentations,
+plus the count of questions with more correct placements in either format
+or a tie. Invalid outcomes are counted as strict errors and tabulated
+separately as shared or format-specific. Comparing only valid responses
+would condition on a format-dependent outcome and can obscure failures.
+These counts are descriptive: the public synthetic questions were not
+randomly sampled and the within-question placements are dependent. Do not
+interpret equal totals or a symmetric discordance count as evidence of
+equivalence; a fresh, independently designed holdout and prespecified
+analysis would be necessary for a broader quality comparison.

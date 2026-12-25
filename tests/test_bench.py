@@ -1,3 +1,4 @@
+import copy
 import hashlib
 import json
 import tempfile
@@ -5,7 +6,7 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
-from viedgebench.report import markdown, read_measured, svg
+from viedgebench.report import markdown, paired_diagnostics, read_measured, svg
 from viedgebench.runner import (
     BenchError, ROOT, choice, config, dataset, metrics_from_bench, render_prompt,
     request, summarize, verify_model, counterbalanced_trials, summarize_counterbalanced, trial_manifest,
@@ -120,6 +121,31 @@ class BenchTests(unittest.TestCase):
             self.assertEqual(row["throughput"]["decode"]["n_gpu_layers_reported"], 0)
             self.assertEqual(len(row["throughput"]["prefill"]["samples_tokens_sec"]), 5)
             self.assertEqual(len(row["throughput"]["decode"]["samples_tokens_sec"]), 5)
+
+    def test_paired_diagnostics_reveal_disagreement_at_equal_totals(self):
+        path = ROOT / "results" / "cloud-cpu-counterbalanced-v2.json"
+        result = read_measured(path)
+        rows = { (r["left"], r["right"]): r for r in paired_diagnostics(result) }
+        fp16_q4 = rows[("FP16", "Q4_K_M")]
+        self.assertEqual(
+            [fp16_q4[k] for k in ("both_correct", "left_only_correct",
+                "right_only_correct", "neither_correct", "left_more_questions",
+                "right_more_questions", "tied_questions", "both_invalid",
+                "left_only_invalid", "right_only_invalid")],
+            [20, 5, 5, 42, 5, 5, 14, 1, 0, 8],
+        )
+        self.assertEqual(rows[("FP16", "Q8_0")]["tied_questions"], 20)
+        self.assertEqual(rows[("Q8_0", "Q4_K_M")]["right_only_invalid"], 8)
+        self.assertIn("## Paired outcome diagnostic", markdown(result))
+        bad = copy.deepcopy(result)
+        bad["formats"]["FP16"]["quality"]["items"].reverse()
+        with self.assertRaisesRegex(BenchError, "manifests differ"):
+            paired_diagnostics(bad)
+        bad = copy.deepcopy(result)
+        bad["formats"]["FP16"]["quality"]["items"].pop()
+        with self.assertRaisesRegex(BenchError, "Incomplete"):
+            paired_diagnostics(bad)
+        self.assertEqual(paired_diagnostics({"quality_protocol": {"name": "fixed-v1"}}), [])
 
     def test_file_verification_rejects_modified_and_non_gguf(self):
         with tempfile.TemporaryDirectory() as d:

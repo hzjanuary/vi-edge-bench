@@ -1,6 +1,8 @@
 """Render in-table comparisons and a dependency-free SVG from measured rows."""
 
+from collections import Counter, defaultdict
 from html import escape
+from itertools import combinations
 from pathlib import Path
 
 from .runner import BenchError, LABELS, read_json
@@ -14,6 +16,61 @@ def read_measured(path):
     if set(formats) - set(LABELS):
         raise BenchError("Unknown measurement format")
     return result
+
+
+def paired_diagnostics(result):
+    """Compare matched screening outcomes; the question is the unit of analysis."""
+    protocol = result.get("quality_protocol", {})
+    if protocol.get("name") != "counterbalanced-v2":
+        return []
+    by_format = {}
+    reference = None
+    for label in LABELS:
+        quality = result["formats"].get(label, {}).get("quality")
+        if quality is None:
+            continue
+        items = quality["items"]
+        signature = [
+            tuple(row[k] for k in ("trial_id", "id", "category", "canonical_order",
+                                   "canonical_answer", "answer")) for row in items
+        ]
+        counts = Counter(row["id"] for row in items)
+        if (len(items) != protocol["presentations"]
+                or len(counts) != protocol["base_questions"]
+                or set(counts.values()) != {3}
+                or len({row["trial_id"] for row in items}) != len(items)):
+            raise BenchError("Incomplete or duplicate counterbalanced trials")
+        if reference is not None and signature != reference:
+            raise BenchError("Counterbalanced paired trial manifests differ")
+        reference = signature
+        by_format[label] = items
+    comparisons = []
+    for left, right in combinations(by_format, 2):
+        placements = Counter()
+        invalid = Counter()
+        question_scores = defaultdict(lambda: [0, 0])
+        for a, b in zip(by_format[left], by_format[right]):
+            ac = a["prediction"] == a["answer"]
+            bc = b["prediction"] == b["answer"]
+            placements[(ac, bc)] += 1
+            invalid[(a["prediction"] is None, b["prediction"] is None)] += 1
+            question_scores[a["id"]][0] += ac
+            question_scores[a["id"]][1] += bc
+        questions = Counter((a > b) - (a < b) for a, b in question_scores.values())
+        comparisons.append({
+            "left": left, "right": right,
+            "both_correct": placements[(True, True)],
+            "left_only_correct": placements[(True, False)],
+            "right_only_correct": placements[(False, True)],
+            "neither_correct": placements[(False, False)],
+            "left_more_questions": questions[1],
+            "right_more_questions": questions[-1],
+            "tied_questions": questions[0],
+            "both_invalid": invalid[(True, True)],
+            "left_only_invalid": invalid[(True, False)],
+            "right_only_invalid": invalid[(False, True)],
+        })
+    return comparisons
 
 
 def markdown(result):
@@ -82,6 +139,41 @@ def markdown(result):
             "An always-one-letter predictor scores exactly one placement per question (33.3%) "
             "but has zero all-three-correct and zero canonical-consistent-valid questions. "
             "Consistency alone does not establish correctness. No population inference.",
+            "",
+        ]
+    paired = paired_diagnostics(result)
+    if paired:
+        lines += [
+            "## Paired outcome diagnostic",
+            "",
+            "| Left / right | Both correct | Left only correct | Right only correct | Neither correct | Questions left > right | Questions right > left | Questions tied |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ]
+        for row in paired:
+            lines.append(
+                f"| {row['left']} / {row['right']} | {row['both_correct']} | "
+                f"{row['left_only_correct']} | {row['right_only_correct']} | "
+                f"{row['neither_correct']} | {row['left_more_questions']} | "
+                f"{row['right_more_questions']} | {row['tied_questions']} |"
+            )
+        lines += [
+            "",
+            "| Left / right | Both invalid | Left only invalid | Right only invalid |",
+            "| --- | ---: | ---: | ---: |",
+        ]
+        for row in paired:
+            lines.append(
+                f"| {row['left']} / {row['right']} | {row['both_invalid']} | "
+                f"{row['left_only_invalid']} | {row['right_only_invalid']} |"
+            )
+        lines += [
+            "",
+            "Placement outcomes are matched by trial; question comparisons sum strict correct "
+            "placements within each question (0–3), with invalid answers counted wrong. "
+            "Equal totals can hide different errors. Invalid-output counts are shown separately "
+            "without excluding invalid trials from accuracy. These are descriptive paired counts "
+            "on a disclosed, non-random screening fixture, not independent trials, confidence "
+            "intervals, significance tests or evidence of equivalence.",
             "",
         ]
     requested = result.get("requested_formats")
