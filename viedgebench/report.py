@@ -5,7 +5,10 @@ from html import escape
 from itertools import combinations
 from pathlib import Path
 
-from .runner import BenchError, LABELS, read_json
+from .runner import (
+    BenchError, DATASET, LABELS, dataset, digest, read_json,
+    summarize_counterbalanced, trial_manifest,
+)
 
 
 def read_measured(path):
@@ -21,28 +24,42 @@ def read_measured(path):
 def paired_diagnostics(result):
     """Compare matched screening outcomes; the question is the unit of analysis."""
     protocol = result.get("quality_protocol", {})
+    if not isinstance(protocol, dict):
+        raise BenchError("Invalid quality protocol metadata")
     if protocol.get("name") != "counterbalanced-v2":
+        if result.get("schema_version") == 2:
+            raise BenchError("Missing counterbalanced-v2 protocol metadata")
         return []
+    # v2 uses the bundled fixture and its deterministic seed-based manifest.
+    # Agreement between format rows alone is insufficient: every format could
+    # carry the same wrong order, answer mapping, or cached aggregate.
+    if result.get("dataset_sha256") != digest(DATASET):
+        raise BenchError("Counterbalanced dataset SHA-256 differs from bundled fixture")
+    try:
+        seed = result["settings"]["seed"]
+        if type(seed) is not int or not 0 <= seed < 2**31:
+            raise BenchError("Invalid counterbalanced seed")
+        trials, expected_manifest = trial_manifest(dataset(), seed, "counterbalanced-v2")
+    except (KeyError, TypeError, ValueError) as exc:
+        raise BenchError("Invalid counterbalanced seed or fixture") from exc
+    if protocol != expected_manifest:
+        raise BenchError("Counterbalanced prompt manifest differs from bundled fixture")
     by_format = {}
-    reference = None
     for label in LABELS:
         quality = result["formats"].get(label, {}).get("quality")
         if quality is None:
             continue
-        items = quality["items"]
-        signature = [
-            tuple(row[k] for k in ("trial_id", "id", "category", "canonical_order",
-                                   "canonical_answer", "answer")) for row in items
-        ]
-        counts = Counter(row["id"] for row in items)
-        if (len(items) != protocol["presentations"]
-                or len(counts) != protocol["base_questions"]
-                or set(counts.values()) != {3}
-                or len({row["trial_id"] for row in items}) != len(items)):
-            raise BenchError("Incomplete or duplicate counterbalanced trials")
-        if reference is not None and signature != reference:
-            raise BenchError("Counterbalanced paired trial manifests differ")
-        reference = signature
+        try:
+            items = quality["items"]
+            if len(items) != len(trials):
+                raise BenchError("Incomplete counterbalanced trials")
+            rescored = summarize_counterbalanced(trials, [row["prediction"] for row in items])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise BenchError(f"Invalid counterbalanced rows for {label}") from exc
+        if rescored["items"] != items:
+            raise BenchError(f"Counterbalanced paired trial manifests differ or row scores disagree for {label}")
+        if any(quality.get(key) != value for key, value in rescored.items()):
+            raise BenchError(f"Counterbalanced aggregate scores disagree for {label}")
         by_format[label] = items
     comparisons = []
     for left, right in combinations(by_format, 2):
@@ -74,6 +91,7 @@ def paired_diagnostics(result):
 
 
 def markdown(result):
+    paired = paired_diagnostics(result)
     info = result["host"]
     setup = result["settings"]
     lines = [
@@ -141,7 +159,6 @@ def markdown(result):
             "Consistency alone does not establish correctness. No population inference.",
             "",
         ]
-    paired = paired_diagnostics(result)
     if paired:
         lines += [
             "## Paired outcome diagnostic",
