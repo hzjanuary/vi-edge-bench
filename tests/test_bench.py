@@ -88,7 +88,8 @@ class BenchTests(unittest.TestCase):
         trials, manifest = trial_manifest(dataset(), 23, "counterbalanced-v2")
         result = {
             "host": {"cpu_reported": "Fixture only", "system": "Linux", "machine": "x86_64"},
-            "settings": config(), "llama_cpp": "test-only",
+            "settings": {**config(), "seed": 23}, "llama_cpp": "test-only",
+            "dataset_sha256": hashlib.sha256((ROOT / "data" / "vi-synthetic-v1.jsonl").read_bytes()).hexdigest(),
             "quality_protocol": manifest, "requested_formats": ["Q4_K_M", "FP16"],
             "formats": {"Q4_K_M": {"model_bytes": 1,
                 "quality": {**summarize_counterbalanced(trials, ["A"] * 72),
@@ -146,6 +147,36 @@ class BenchTests(unittest.TestCase):
         with self.assertRaisesRegex(BenchError, "Incomplete"):
             paired_diagnostics(bad)
         self.assertEqual(paired_diagnostics({"quality_protocol": {"name": "fixed-v1"}}), [])
+
+    def test_report_rejects_corrupted_counterbalanced_evidence(self):
+        source = read_measured(ROOT / "results" / "cloud-cpu-counterbalanced-v2.json")
+        mutations = {
+            "dataset digest": lambda r: r.update(dataset_sha256="0" * 64),
+            "missing protocol": lambda r: r.pop("quality_protocol"),
+            "wrong seed type": lambda r: r["settings"].update(seed="23"),
+            "wrong seed": lambda r: r["settings"].update(seed=24),
+            "schedule digest": lambda r: r["quality_protocol"].update(schedule_sha256="0" * 64),
+            "ordered schedule": lambda r: r["quality_protocol"]["schedule"].reverse(),
+            "same reorder in all formats": lambda r: [q["quality"]["items"].reverse() for q in r["formats"].values()],
+            "cached total": lambda r: r["formats"]["FP16"]["quality"]["scores"]["all"].update(correct=72),
+            "invalid prediction": lambda r: r["formats"]["FP16"]["quality"]["items"][0].update(prediction="D"),
+            "cached correctness": lambda r: r["formats"]["FP16"]["quality"]["items"][0].update(correct=True),
+        }
+        for name, mutate in mutations.items():
+            with self.subTest(name=name):
+                changed = copy.deepcopy(source)
+                mutate(changed)
+                with self.assertRaises(BenchError):
+                    markdown(changed)
+        # A valid same-fixture partial result remains reportable.
+        partial = copy.deepcopy(source)
+        del partial["formats"]["Q8_0"]
+        self.assertIn("Partial run", markdown(partial))
+        # Throughput-only runs still have the manifest but no quality rows.
+        throughput_only = copy.deepcopy(source)
+        for row in throughput_only["formats"].values():
+            del row["quality"]
+        self.assertNotIn("## Paired outcome diagnostic", markdown(throughput_only))
 
     def test_file_verification_rejects_modified_and_non_gguf(self):
         with tempfile.TemporaryDirectory() as d:
