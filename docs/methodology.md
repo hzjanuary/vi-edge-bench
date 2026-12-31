@@ -88,6 +88,15 @@ enumerate all six distractor orderings. The protocol is separate from the
 historical fixed-v1 pilot and must not be pooled with it.
 
 
+### Fixed-v1 evidence validation
+
+Reports audit archived fixed-v1 quality evidence against the bundled fixture
+SHA-256, ordered per-item records, and recomputed strict scores. New fixed-v1
+artifacts additionally carry an ordered prompt manifest, which is checked when
+present. Historical fixed-v1 files predate this manifest and remain reportable;
+no manifest or raw model output is reconstructed for them. This is an integrity
+check on recorded parsed predictions, not independent verification of inference.
+
 ### Paired outcome diagnostic
 
 The report pairs formats only within the same ordered trial manifest and

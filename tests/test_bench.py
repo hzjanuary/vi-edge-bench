@@ -178,6 +178,30 @@ class BenchTests(unittest.TestCase):
             del row["quality"]
         self.assertNotIn("## Paired outcome diagnostic", markdown(throughput_only))
 
+    def test_fixed_report_rejects_corrupted_legacy_and_manifest_evidence(self):
+        source = read_measured(ROOT / "results" / "cloud-cpu-q4-pilot.json")
+        self.assertIn("8/24", markdown(source))
+        modern = copy.deepcopy(source)
+        modern["quality_protocol"] = trial_manifest(dataset(), source["settings"]["seed"], "fixed-v1")[1]
+        self.assertIn("8/24", markdown(modern))
+        mutations = {
+            "digest": lambda r: r.update(dataset_sha256="0" * 64),
+            "reordered": lambda r: r["formats"]["Q4_K_M"]["quality"]["items"].reverse(),
+            "truncated": lambda r: r["formats"]["Q4_K_M"]["quality"]["items"].pop(),
+            "cached total": lambda r: r["formats"]["Q4_K_M"]["quality"]["scores"]["all"].update(correct=24),
+            "invalid parsed value": lambda r: r["formats"]["Q4_K_M"]["quality"]["items"][0].update(prediction="D"),
+        }
+        for original in (source, modern):
+            for name, mutate in mutations.items():
+                with self.subTest(name=name, has_manifest="quality_protocol" in original):
+                    bad = copy.deepcopy(original)
+                    mutate(bad)
+                    with self.assertRaises(BenchError):
+                        markdown(bad)
+        modern["quality_protocol"]["schedule"].reverse()
+        with self.assertRaisesRegex(BenchError, "Fixed prompt manifest"):
+            markdown(modern)
+
     def test_file_verification_rejects_modified_and_non_gguf(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "fixture.gguf"
