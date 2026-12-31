@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .runner import (
     BenchError, DATASET, LABELS, dataset, digest, read_json,
-    summarize_counterbalanced, trial_manifest,
+    summarize, summarize_counterbalanced, trial_manifest,
 )
 
 
@@ -19,6 +19,44 @@ def read_measured(path):
     if set(formats) - set(LABELS):
         raise BenchError("Unknown measurement format")
     return result
+
+
+def validate_fixed_quality(result):
+    """Audit both legacy fixed-v1 artifacts and newly recorded fixed manifests."""
+    protocol = result.get("quality_protocol", {})
+    if not isinstance(protocol, dict):
+        raise BenchError("Invalid quality protocol metadata")
+    if protocol.get("name") == "counterbalanced-v2" or result.get("schema_version") == 2:
+        return
+    if protocol and protocol.get("name") != "fixed-v1":
+        raise BenchError("Unknown quality protocol")
+    if protocol or any(row.get("quality") is not None for row in result["formats"].values()):
+        if result.get("dataset_sha256") != digest(DATASET):
+            raise BenchError("Fixed dataset SHA-256 differs from bundled fixture")
+        items = dataset()
+        if protocol:
+            try:
+                mode_seed = result["settings"]["seed"]
+                if type(mode_seed) is not int or not 0 <= mode_seed < 2**31:
+                    raise BenchError("Invalid fixed seed")
+                _, expected = trial_manifest(items, mode_seed, "fixed-v1")
+            except (KeyError, TypeError, ValueError) as exc:
+                raise BenchError("Invalid fixed seed or fixture") from exc
+            if protocol != expected:
+                raise BenchError("Fixed prompt manifest differs from bundled fixture")
+        for label, format_row in result["formats"].items():
+            quality = format_row.get("quality")
+            if quality is None:
+                continue
+            try:
+                predictions = [row["prediction"] for row in quality["items"]]
+                if any(p is not None and p not in ("A", "B", "C") for p in predictions):
+                    raise BenchError("Fixed predictions must be parsed choices or null")
+                rescored = summarize(items, predictions)
+            except (KeyError, TypeError, ValueError) as exc:
+                raise BenchError(f"Invalid fixed rows for {label}") from exc
+            if any(quality.get(key) != value for key, value in rescored.items()):
+                raise BenchError(f"Fixed trial rows or aggregate scores disagree for {label}")
 
 
 def paired_diagnostics(result):
@@ -91,6 +129,7 @@ def paired_diagnostics(result):
 
 
 def markdown(result):
+    validate_fixed_quality(result)
     paired = paired_diagnostics(result)
     info = result["host"]
     setup = result["settings"]
